@@ -1,0 +1,7 @@
+ŹRÓDŁO CZCIONKI
+
+Noto Sans - The Noto Project Authors, https://github.com/notofonts/latin-greek-cyrillic
+
+Pliki woff2 pobrano z Google Fonts 14.12.2026 (zestawy znaków latin i latin-ext, z polskimi literami).
+Licencja: SIL Open Font License 1.1, można używać także komercyjnie.
+Pełna licencja: OFL-NotoSans.txt. Musi zostać razem z plikami czcionki.

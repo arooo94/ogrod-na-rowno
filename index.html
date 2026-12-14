@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ogród na Równo – żywopłoty, trawniki i drzewa, Przemyśl</title>
+<meta name="description" content="Podcinanie żywopłotów, koszenie trawników i cięcie drzew. Arkadiusz Mielnik, Przemyśl i okolice.">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#15181c">
+<!--
+  JAK ZMIENIĆ STRONĘ
+  Otwórz ten plik w Notatniku i szukaj napisów przez Ctrl+F.
+  Po zmianach zapisz plik i odśwież stronę w przeglądarce.
+
+  1. TELEFON I E-MAIL
+     Są zmyślone. Wyszukaj: DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ
+     i wpisz prawdziwe dane w linii pod spodem.
+     Potem usuń zdanie: Telefon i e-mail są przykładowe.
+
+  2. NAZWA FIRMY, IMIĘ I NAZWISKO
+     Nazwa firmy jest w linii <title> na górze pliku i pod napisem: LOGO
+     Imię i nazwisko jest w linii "description" na górze pliku i pod napisem: O MNIE
+
+  3. ZDJĘCIA
+     Leżą w folderze "zdjecia". Zapisz swoje zdjęcie JPG pod tą samą nazwą,
+     a zmieni się wszędzie, gdzie jest użyte.
+     Popraw też opis w alt="...", żeby zgadzał się ze zdjęciem.
+     Gdy wszystkie zdjęcia będą Twoje, usuń zdanie: Zdjęcia poglądowe.
+
+  Foldery "zdjecia" i "czcionki" muszą leżeć obok tego pliku.
+-->
+<style>
+  @font-face { font-family: "Noto Sans"; src: url(czcionki/noto-sans-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Noto Sans"; src: url(czcionki/noto-sans-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+  :root {
+    --grafit: #15181c;
+    --pomarancz: #ff6a1f;
+    --jasny: #f4f5f3;
+    --bok: max(clamp(20px, 4vw, 56px), calc((100% - 1480px) / 2));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--grafit); color: var(--jasny); font: 400 17px/1.5 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3, .logo { font-weight: 900; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+  img { display: block; width: 100%; object-fit: cover; }
+
+  .przycisk { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 28px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background .2s; }
+  .przycisk:hover { background: #ff8a4d; }
+  .przycisk:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px var(--bok); }
+  .logo { font-size: clamp(18px, 5vw, 23px); white-space: nowrap; letter-spacing: -.035em; }
+  .gora .przycisk { min-height: 44px; padding: 6px clamp(14px, 4vw, 20px); font-size: 15px; }
+
+  /* Otwarcie: pasy zdjęć o różnej wysokości, które linia wyrównuje */
+  .otwarcie { padding: clamp(24px, 3.5vw, 48px) var(--bok) 0; }
+  h1 { font-size: clamp(44px, 12.2vw, 92px); }
+  .pod { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: clamp(20px, 2.4vw, 32px); }
+  .pod p { max-width: 34ch; text-wrap: balance; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; color: #d9dcde; }
+  .pasy { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); height: clamp(300px, 50vh, 520px); margin-top: 12px; }
+  .pasy img { height: 100%; min-width: 0; clip-path: inset(22% 0 0 0); }
+  .pasy::after { content: ""; position: absolute; left: -100vw; right: -100vw; top: calc(22% - 6px); height: 6px; background: var(--pomarancz); }
+  .otwarcie { overflow: hidden; }
+
+  .uslugi { padding: clamp(64px, 8vw, 120px) var(--bok); }
+  h2 { font-size: clamp(40px, 6vw, 80px); }
+  .lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.2vw, 32px); margin: clamp(28px, 3.5vw, 48px) 0 0; padding: 0; list-style: none; }
+  .lista img { height: auto; aspect-ratio: 4 / 3; border-radius: 6px; }
+  h3 { margin: 20px 0 10px; font-size: clamp(22px, 2.1vw, 29px); line-height: 1.1; letter-spacing: -.035em; }
+  .lista p { max-width: 34ch; color: #c9cdd0; }
+
+  .omnie { padding: clamp(64px, 8vw, 120px) var(--bok); background: var(--pomarancz); color: var(--grafit); }
+  .omnie p { max-width: 27em; font-size: clamp(26px, 3.7vw, 50px); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; text-wrap: pretty; }
+
+  .kontakt { position: relative; display: grid; align-content: end; min-height: min(80vh, 680px); padding: clamp(80px, 9vw, 140px) var(--bok) 40px; color: #fff; isolation: isolate; }
+  .kontakt img { position: absolute; inset: 0; z-index: -2; height: 100%; object-position: 50% 45%; }
+  .kontakt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(21,24,28,.95) 25%, rgba(21,24,28,.45)); }
+  .kontakt h2 { font-size: clamp(42px, 8vw, 108px); }
+  .dane { margin-top: clamp(20px, 2.5vw, 32px); font-size: clamp(19px, 2.7vw, 36px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; color: var(--pomarancz); overflow-wrap: anywhere; }
+  .dopisek { margin-top: clamp(32px, 5vw, 64px); font-size: 15px; color: #e3e6e8; }
+
+  @media (min-width: 900px) {
+    h1 { font-size: min(7.35vw, 118px); white-space: nowrap; }
+    .pod p { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .pasy { grid-template-columns: repeat(4, 1fr); height: 300px; }
+    .pasy img:nth-child(5) { position: absolute; visibility: hidden; }
+    .lista { grid-template-columns: 1fr; gap: 40px; }
+    .kontakt { min-height: 500px; }
+    .kontakt::before { background: linear-gradient(to top, rgba(21,24,28,.94) 60%, rgba(21,24,28,.6)); }
+  }
+
+  /* Wyrównanie odtwarza się raz, po otwarciu strony */
+  @media (prefers-reduced-motion: no-preference) {
+    .pasy img { animation: rowno 1s cubic-bezier(.7,0,.2,1) calc(.9s + var(--n) * .11s) backwards; }
+    .pasy::after { transform-origin: left; animation: linia 1.5s cubic-bezier(.7,0,.2,1) .7s backwards; }
+    @keyframes rowno { from { clip-path: inset(var(--start) 0 0 0); } }
+    @keyframes linia { from { transform: scaleX(0); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .przycisk { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="gora">
+  <!-- LOGO -->
+  <span class="logo">Ogród na Równo</span>
+  <a class="przycisk" href="#kontakt">Napisz do mnie</a>
+</header>
+
+<main>
+  <section class="otwarcie">
+    <h1>Znowu sobota z&nbsp;kosiarką?</h1>
+    <div class="pod">
+      <p>Daj spokój. Ja skoszę, a&nbsp;Ty rozpal grilla.</p>
+      <a class="przycisk" href="#kontakt">Napisz do mnie</a>
+    </div>
+    <div class="pasy" role="img" aria-label="Pasy zdjęć wyrównane pomarańczową linią: trawnik, żywopłot, kosiarka, korona drzewa i aleja z żywopłotami">
+      <img src="zdjecia/ogrod.jpg" alt="" style="--n:0;--start:12%">
+      <img src="zdjecia/zywoplot.jpg" alt="" style="--n:1;--start:0%">
+      <img src="zdjecia/trawnik.jpg" alt="" style="--n:2;--start:36%;object-position:68% 50%">
+      <img src="zdjecia/korona.jpg" alt="" style="--n:3;--start:5%;object-position:72% 50%">
+      <img src="zdjecia/aleja.jpg" alt="" style="--n:4;--start:30%;object-position:90% 50%">
+    </div>
+  </section>
+
+  <section class="uslugi" aria-labelledby="co-robie">
+    <h2 id="co-robie">Co robię</h2>
+    <ul class="lista">
+      <li>
+        <img src="zdjecia/zywoplot.jpg" width="1300" height="867" style="object-position:40% 50%" alt="Nożyce do żywopłotu przycinają gęsty zielony krzew">
+        <h3>Podcinanie żywopłotów</h3>
+        <p>Miał zasłaniać od sąsiada, a&nbsp;zasłania już pół ogrodu? Przytnę.</p>
+      </li>
+      <li>
+        <img src="zdjecia/trawnik.jpg" width="1200" height="675" style="object-position:62% 50%" alt="Kosiarka na trawniku w ogrodzie z kwiatami i drzewami">
+        <h3>Koszenie trawników</h3>
+        <p>Trawa rośnie szybciej, niż masz wolne? Wpadnę i&nbsp;skoszę.</p>
+      </li>
+      <li>
+        <img src="zdjecia/drzewo.jpg" width="1200" height="800" style="object-position:48% 50%" alt="Osoba w kasku i uprzęży tnie piłą gałąź drzewa nad dachem">
+        <h3>Cięcie drzew</h3>
+        <p>Gałęzie wiszą nad dachem albo zabierają światło? Pokaż mi które.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="omnie" aria-label="O mnie">
+    <!-- O MNIE -->
+    <p>Cześć, tu Arkadiusz Mielnik. Wieloletnie doświadczenie ze Szwajcarii przywiozłem do Przemyśla. Teraz zadbam o&nbsp;Twój ogród.</p>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kiedy">
+    <img src="zdjecia/ogrod.jpg" alt="">
+    <h2 id="kiedy">To co, kiedy wpadam?</h2>
+    <p class="dane">
+      <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: telefon -->
+      000 000 000<br>
+      <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: e-mail -->
+      arkadiusz.mielnik@example.com
+    </p>
+    <p class="dopisek">Telefon i&nbsp;e-mail są przykładowe. Zdjęcia poglądowe. Przemyśl i&nbsp;okolice.</p>
+  </section>
+</main>
+
+</body>
+</html>
