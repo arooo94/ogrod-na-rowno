@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ogród na Równo · Kalkulator wyceny</title>
+<meta name="description" content="Policz orientacyjny koszt koszenia, przycinania żywopłotu, cięcia i wycinki drzew, grabienia liści i odśnieżania. Przemyśl i okolice.">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#15181c">
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="kalkulator.css">
+<!--
+  Osobna wersja kalkulatora. Ten sam kalkulator jest na stronie głównej (sekcja „Wycena”).
+  Ceny zmieniasz w jednym miejscu: plik ../ceny.js
+  Telefon i e-mail są przykładowe.
+-->
+</head>
+<body>
+
+<header class="gora">
+  <p class="marka"><a class="logo" href="../index.html">Ogród na Równo</a> <span class="plakietka">Kalkulator wyceny</span></p>
+  <a class="tel" href="tel:+48000000000" aria-label="Zadzwoń: 000 000 000">000 000 000</a>
+</header>
+
+<main>
+  <section class="otwarcie">
+    <h1>Ile to kosztuje<span class="akcent">?</span></h1>
+    <p class="haslo">Zaznacz, co mam zrobić. Cena przelicza się od razu.</p>
+  </section>
+  <div class="kalk tresc" id="kalkulator" data-zdjecia="../zdjecia/"></div>
+</main>
+
+<footer class="kontakt">
+  <p class="logo">Ogród na Równo</p>
+  <p class="opis">Arkadiusz Mielnik. Koszenie, żywopłoty, drzewa, liście, odśnieżanie.<br>ul. Ogrodowa 1, 37-700 Przemyśl</p>
+  <p class="dane">
+    <a href="tel:+48000000000">000 000 000</a><br>
+    <a href="mailto:arkadiusz.mielnik@example.com">arkadiusz.mielnik@example.com</a>
+  </p>
+  <p class="dopisek">Telefon, e-mail i adres są przykładowe. <a href="../index.html">Strona główna</a></p>
+</footer>
+
+<script src="../ceny.js"></script>
+<script src="kalkulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* Kalkulator wyceny – wspólne style (strona główna i osobna wersja).
+   Projektowane najpierw pod telefon. */
+.kalk {
+  --k-grafit: #15181c;
+  --k-tlo: #1e2227;
+  --k-tlo-2: #292e34;
+  --k-linia: #3d444b;
+  --k-pom: #ff6a1f;
+  --k-pom-jasny: #ff8a4d;
+  --k-jasny: #f4f5f3;
+  --k-szary: #b4bbc1;
+  color: var(--k-jasny);
+}
+.kalk [hidden] { display: none !important; }
+.kalk p, .kalk ul, .kalk fieldset { margin: 0; }
+.kalk button, .kalk input { font: inherit; color: inherit; }
+.kalk :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.k-form { display: grid; gap: 14px; }
+.k-pola { display: grid; gap: 14px; min-width: 0; }
+
+/* Ogród / Zima */
+.k-tryb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 16px; background: var(--k-tlo); }
+.k-tryb label { position: relative; }
+.k-tryb input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.k-tryb span { display: grid; place-items: center; min-height: 58px; padding: 6px; border-radius: 12px; font-weight: 800; font-size: 18px; line-height: 1.1; text-align: center; transition: background .15s; }
+.k-tryb small { font-size: 13px; font-weight: 600; color: var(--k-szary); }
+.k-tryb input:checked + span { background: var(--k-pom); color: var(--k-grafit); }
+.k-tryb input:checked + span small { color: var(--k-grafit); }
+.k-tryb input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+.k-krok { display: grid; gap: 18px; min-width: 0; padding: 20px 18px 24px; border: 0; border-radius: 16px; background: var(--k-tlo); }
+.k-krok legend { float: left; width: 100%; display: flex; align-items: center; gap: 12px; padding: 0; font-size: 24px; font-weight: 900; letter-spacing: -.035em; line-height: 1.1; }
+.k-krok legend + * { clear: both; }
+.k-nr { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--k-pom); color: var(--k-grafit); font-size: 17px; letter-spacing: 0; }
+.k-podp { color: var(--k-szary); font-size: 16px; }
+.k-et { font-size: 17px; font-weight: 700; }
+.k-grupa { display: grid; gap: 14px; }
+.k-grupa:not([hidden]) ~ .k-grupa:not([hidden]) { padding-top: 18px; border-top: 1px solid var(--k-linia); }
+.k-wskazowka { padding: 10px 14px; border-radius: 10px; background: rgba(255,106,31,.12); color: var(--k-pom-jasny); font-size: 15px; font-weight: 600; }
+
+/* Karty usług – zieleń tylko na zdjęciach */
+.k-karty { display: grid; gap: 10px; }
+.k-karta { position: relative; display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 14px; min-height: 72px; padding: 7px 16px 7px 7px; border: 2px solid var(--k-linia); border-radius: 12px; background: var(--k-tlo-2); cursor: pointer; transition: border-color .15s; }
+.k-karta input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.k-karta img { width: 100%; height: 54px; object-fit: cover; border-radius: 8px; filter: saturate(.5) brightness(.75); transition: filter .2s; }
+.k-ikona { display: grid; place-items: center; height: 54px; border-radius: 8px; background: radial-gradient(circle at 70% 25%, #4a3a2e, #2a2520 75%); font-size: 30px; }
+.k-karta-nazwa { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.k-znacznik { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--k-szary); border-radius: 8px; }
+.k-karta:hover { border-color: var(--k-szary); }
+.k-karta:has(input:checked) { border-color: var(--k-pom); }
+.k-karta:has(input:checked) img { filter: none; }
+.k-karta:has(input:checked) .k-znacznik { background: var(--k-pom); border-color: var(--k-pom); }
+.k-karta:has(input:checked) .k-znacznik::after { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--k-grafit); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.k-karta:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Przyciski wyboru */
+.k-segment { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.k-segment label { position: relative; }
+.k-segment input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.k-segment span { display: grid; place-items: center; min-height: 50px; padding: 6px 8px; border: 2px solid var(--k-linia); border-radius: 12px; font-weight: 600; font-size: 16px; text-align: center; line-height: 1.15; transition: border-color .15s, background .15s; }
+.k-segment label:hover span { border-color: var(--k-szary); }
+.k-segment input:checked + span { background: var(--k-pom); border-color: var(--k-pom); color: var(--k-grafit); font-weight: 800; }
+.k-segment input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Suwaki – duży uchwyt pod kciuk, pomarańczowe wypełnienie */
+.k-suwak { display: grid; gap: 4px; }
+.k-suwak-gora { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; color: var(--k-szary); }
+.k-suwak-gora output { color: var(--k-jasny); font-size: 26px; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-zakres { display: flex; justify-content: space-between; font-size: 13px; color: var(--k-szary); }
+.kalk input[type="range"] { --pos: 50%; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.kalk input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--k-pom) var(--pos), var(--k-linia) var(--pos)); }
+.kalk input[type="range"]::-moz-range-track { height: 8px; border-radius: 99px; background: var(--k-linia); }
+.kalk input[type="range"]::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--k-pom); }
+.kalk input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border: 4px solid var(--k-grafit); border-radius: 50%; background: var(--k-pom); box-shadow: 0 0 0 2px var(--k-pom); }
+.kalk input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px solid var(--k-grafit); border-radius: 50%; background: var(--k-pom); box-shadow: 0 0 0 2px var(--k-pom); }
+.kalk input[type="range"]:focus-visible { outline: none; }
+.kalk input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--k-pom), 0 0 0 6px #fff; }
+.kalk input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--k-pom), 0 0 0 6px #fff; }
+
+/* Licznik drzew */
+.k-licznik { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; max-width: 280px; }
+.k-licznik button { min-height: 56px; border: 2px solid var(--k-linia); border-radius: 12px; background: var(--k-tlo-2); font-size: 26px; font-weight: 700; cursor: pointer; }
+.k-licznik button:hover { border-color: var(--k-pom); }
+.k-licznik input { min-width: 0; border: 2px solid var(--k-linia); border-radius: 12px; background: var(--k-grafit); text-align: center; font-size: 24px; font-weight: 900; -moz-appearance: textfield; }
+.k-licznik input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.k-licznik input:focus { outline: none; border-color: var(--k-pom); }
+
+/* Duże opcje (jak często, typ) */
+.k-opieka { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k-opcja { position: relative; cursor: pointer; }
+.k-opcja input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.k-opcja > span { display: grid; align-content: start; gap: 2px; height: 100%; padding: 14px; border: 2px solid var(--k-linia); border-radius: 12px; background: var(--k-tlo-2); transition: border-color .15s; }
+.k-opcja b { font-size: 17px; }
+.k-opcja small { font-size: 14px; color: var(--k-szary); line-height: 1.3; }
+.k-opcja:hover > span { border-color: var(--k-szary); }
+.k-opcja input:checked + span { border-color: var(--k-pom); box-shadow: inset 0 0 0 1px var(--k-pom); }
+.k-opcja input:checked + span b { color: var(--k-pom); }
+.k-opcja input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Dodatki */
+.k-przelacznik { display: flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 600; cursor: pointer; width: fit-content; }
+.k-przelacznik input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.k-suwaczek { position: relative; flex: none; width: 56px; height: 32px; border-radius: 99px; background: var(--k-linia); transition: background .15s; }
+.k-suwaczek::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--k-jasny); transition: transform .15s; }
+.k-przelacznik input:checked + .k-suwaczek { background: var(--k-pom); }
+.k-przelacznik input:checked + .k-suwaczek::after { transform: translateX(24px); background: var(--k-grafit); }
+.k-przelacznik input:focus-visible + .k-suwaczek { outline: 3px solid #fff; outline-offset: 3px; }
+.k-pole { display: grid; gap: 8px; }
+.k-pole small, .k-przelacznik small { color: var(--k-szary); font-size: 14px; font-weight: 400; }
+.k-dodatki-trawnik { gap: 8px; }
+.k-wpis { display: flex; align-items: center; max-width: 200px; border: 2px solid var(--k-linia); border-radius: 12px; background: var(--k-grafit); }
+.k-wpis:focus-within { border-color: var(--k-pom); }
+.k-wpis input { flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; border: 0; background: none; font-size: 22px; font-weight: 800; }
+.k-wpis input:focus { outline: none; }
+.k-jedn { padding-right: 14px; color: var(--k-szary); font-weight: 700; }
+
+/* Wynik */
+.k-wynik { display: grid; gap: 14px; padding: 24px 20px; border-radius: 16px; background: var(--k-tlo-2); border-top: 6px solid var(--k-pom); scroll-margin-top: 12px; }
+.k-wynik-et { font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--k-szary); }
+.k-kwota { font-size: clamp(40px, 11vw, 54px); font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--k-pom); font-variant-numeric: tabular-nums; }
+.k-wynik.pusty .k-kwota { font-size: 30px; color: var(--k-szary); }
+.k-kwota-pod { font-size: 15px; line-height: 1.4; color: #d5d9dc; }
+.k-kwota-pod:empty, .k-rozpiska:empty { display: none; }
+.k-rozpiska { display: grid; padding: 0; list-style: none; }
+.k-rozpiska li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--k-linia); font-size: 15px; }
+.k-rozpiska li > span:first-child { display: grid; }
+.k-rozpiska small { color: var(--k-szary); font-size: 13px; line-height: 1.35; }
+.k-rozpiska li > span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-uwaga { padding-left: 12px; border-left: 3px solid var(--k-pom); font-size: 15px; line-height: 1.4; }
+.k-przycisk { display: flex; justify-content: center; align-items: center; min-height: 58px; padding: 10px 28px; border-radius: 99px; background: var(--k-pom); color: var(--k-grafit); font-weight: 800; font-size: 18px; text-decoration: none; transition: background .2s; }
+.k-przycisk:hover { background: var(--k-pom-jasny); }
+.k-przycisk:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.k-przycisk[aria-disabled="true"] { background: var(--k-linia); color: var(--k-szary); cursor: not-allowed; }
+.k-mail-info { margin-top: -4px; text-align: center; font-size: 13px; color: var(--k-szary); }
+
+/* Pasek z kwotą na dole ekranu (telefon) */
+.k-pasek { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border: 2px solid var(--k-pom); border-radius: 14px; background: var(--k-tlo-2); box-shadow: 0 8px 30px rgba(0,0,0,.55); color: var(--k-jasny); text-decoration: none; transform: translateY(160%); transition: transform .25s; }
+.k-pasek.widoczny { transform: none; }
+.k-pasek span { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--k-szary); }
+.k-pasek strong { font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: var(--k-pom); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 370px) {
+  .k-segment span { font-size: 15px; }
+  .k-karta { grid-template-columns: 64px 1fr auto; gap: 10px; }
+}
+@media (min-width: 640px) {
+  .k-karty { grid-template-columns: repeat(3, 1fr); }
+  .k-karta { grid-template-columns: 1fr; align-items: start; gap: 10px; padding: 7px 7px 14px; }
+  .k-karta img, .k-ikona { height: auto; aspect-ratio: 4 / 3; font-size: 56px; }
+  .k-karta-nazwa { padding: 0 6px; }
+  .k-znacznik { position: absolute; top: 15px; right: 15px; background: rgba(21,24,28,.7); }
+  .k-krok { padding: 28px; }
+}
+@media (min-width: 980px) {
+  .k-form { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+  .k-wynik { position: sticky; top: 20px; padding: 28px; }
+  .k-kwota { font-size: 50px; }
+  .k-pasek { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kalk * { transition: none !important; }
+}

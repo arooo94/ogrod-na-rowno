@@ -1,6 +1,6 @@
 # Ogród na Równo
 
-Prosta strona o usługach ogrodniczych w Przemyślu i okolicach: podcinanie żywopłotów, koszenie trawników i cięcie drzew.
+Prosta strona o usługach ogrodniczych w Przemyślu i okolicach: koszenie (kosiarka, podkaszarka, traktorek), przycinanie żywopłotów, cięcie drzew i zimą odśnieżanie. Ma wbudowany kalkulator wyceny (sekcja „Wycena”), a jego osobna wersja jest w folderze `kalkulator-wyceny`.
 
 To strona testowa, zrobiona także do nauki.
 
@@ -14,7 +14,8 @@ Strona działa bez internetu. Foldery `zdjecia` i `czcionki` muszą leżeć obok
 
 ## Warto wiedzieć
 
-- Telefon i e-mail na stronie są przykładowe.
+- Telefon, e-mail i adres na stronie są przykładowe.
+- Ceny kalkulatora są w jednym pliku `ceny.js`, a ich źródła w `CENY-ZRODLA.md`.
 - Instrukcja zmiany danych i zdjęć jest na początku pliku `index.html`.
 - Zdjęcia są poglądowe i pochodzą z Unsplash. Autorzy i linki: `zdjecia/ZRODLA.txt`.
 - Czcionka Noto Sans jest na licencji SIL Open Font License: `czcionki/OFL-NotoSans.txt`.

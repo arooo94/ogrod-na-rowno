@@ -1,0 +1,51 @@
+/* Osobna wersja kalkulatora: tylko wygląd strony. Sam kalkulator: kalkulator.css */
+@font-face { font-family: "Noto Sans"; src: url(../czcionki/noto-sans-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans"; src: url(../czcionki/noto-sans-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root { --grafit: #15181c; --pomarancz: #ff6a1f; --jasny: #f4f5f3; --linia: #3d444b; --bok: 16px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grafit); color: var(--jasny); font: 400 17px/1.5 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+h1, p { margin: 0; }
+h1, .logo { font-weight: 900; letter-spacing: -.045em; line-height: 1; }
+img { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px var(--bok); }
+.marka { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.logo { font-size: 19px; letter-spacing: -.035em; white-space: nowrap; text-decoration: none; }
+.plakietka { padding: 4px 10px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.tel { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--linia); border-radius: 99px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.tel:hover { border-color: var(--pomarancz); color: var(--pomarancz); }
+
+.otwarcie { padding: 20px var(--bok) 24px; }
+h1 { font-size: clamp(40px, 11.5vw, 104px); }
+.akcent { color: var(--pomarancz); }
+.haslo { margin-top: 12px; max-width: 30ch; font-size: 19px; line-height: 1.35; color: #d5d9dc; }
+.tresc { padding: 0 var(--bok) 64px; }
+
+.kontakt { padding: 56px var(--bok) 100px; background: var(--pomarancz); color: var(--grafit); }
+.kontakt .logo { font-size: clamp(36px, 6vw, 72px); white-space: normal; }
+.opis { margin-top: 10px; font-size: 19px; font-weight: 600; }
+.dane { margin-top: 24px; font-size: clamp(21px, 2.8vw, 34px); font-weight: 800; line-height: 1.45; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.dane a { text-decoration: none; }
+.dane a:hover { text-decoration: underline; }
+.kontakt :focus-visible { outline-color: var(--grafit); }
+.dopisek { margin-top: 36px; font-size: 14px; }
+
+@media (max-width: 370px) {
+  .plakietka { font-size: 12px; }
+  .tel { padding: 0 10px; font-size: 14px; }
+}
+@media (min-width: 640px) { :root { --bok: clamp(24px, 4vw, 56px); } }
+@media (min-width: 980px) {
+  :root { --bok: max(56px, calc((100% - 1240px) / 2)); }
+  .gora { padding-top: 20px; padding-bottom: 20px; }
+  .logo { font-size: 23px; }
+  .plakietka { font-size: 14px; }
+  .otwarcie { padding-top: 40px; padding-bottom: 40px; }
+  .haslo { font-size: 23px; }
+  .tresc { padding-bottom: 112px; }
+  .kontakt { padding: 88px var(--bok) 48px; }
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ogród na Równo – żywopłoty, trawniki i drzewa, Przemyśl</title>
-<meta name="description" content="Podcinanie żywopłotów, koszenie trawników i cięcie drzew. Arkadiusz Mielnik, Przemyśl i okolice.">
+<title>Ogród na Równo – koszenie, żywopłoty, drzewa, odśnieżanie, Przemyśl</title>
+<meta name="description" content="Koszenie trawy, przycinanie żywopłotów, cięcie drzew i odśnieżanie. Kalkulator wyceny online. Arkadiusz Mielnik, Przemyśl i okolice.">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#15181c">
 <!--
@@ -12,85 +12,226 @@
   Otwórz ten plik w Notatniku i szukaj napisów przez Ctrl+F.
   Po zmianach zapisz plik i odśwież stronę w przeglądarce.
 
-  1. TELEFON I E-MAIL
+  1. TELEFON, E-MAIL I ADRES
      Są zmyślone. Wyszukaj: DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ
-     i wpisz prawdziwe dane w linii pod spodem.
-     Potem usuń zdanie: Telefon i e-mail są przykładowe.
+     i wpisz prawdziwe dane w linii pod spodem (telefon jest też w linkach tel:+48...).
+     E-mail do kalkulatora zmieniasz w pliku ceny.js.
+     Potem usuń zdanie: Telefon, e-mail i adres są przykładowe.
 
-  2. NAZWA FIRMY, IMIĘ I NAZWISKO
+  2. CENY W KALKULATORZE
+     Wszystkie są w pliku ceny.js. Skąd się wzięły: CENY-ZRODLA.md
+
+  3. NAZWA FIRMY, IMIĘ I NAZWISKO
      Nazwa firmy jest w linii <title> na górze pliku i pod napisem: LOGO
-     Imię i nazwisko jest w linii "description" na górze pliku i pod napisem: O MNIE
+     Imię i nazwisko jest w linii "description" i pod napisami: O MNIE, KONTAKT
 
-  3. ZDJĘCIA
+  4. ZDJĘCIA
      Leżą w folderze "zdjecia". Zapisz swoje zdjęcie JPG pod tą samą nazwą,
      a zmieni się wszędzie, gdzie jest użyte.
      Popraw też opis w alt="...", żeby zgadzał się ze zdjęciem.
      Gdy wszystkie zdjęcia będą Twoje, usuń zdanie: Zdjęcia poglądowe.
 
-  Foldery "zdjecia" i "czcionki" muszą leżeć obok tego pliku.
+  5. OPINIE KLIENTÓW
+     Gotowe miejsce jest pod napisem: OPINIE. Wpisz prawdziwe opinie i usuń znaczniki komentarza.
+
+  Foldery "zdjecia", "czcionki" i "kalkulator-wyceny" oraz plik ceny.js muszą leżeć obok tego pliku.
 -->
+<link rel="stylesheet" href="kalkulator-wyceny/kalkulator.css">
 <style>
   @font-face { font-family: "Noto Sans"; src: url(czcionki/noto-sans-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
   @font-face { font-family: "Noto Sans"; src: url(czcionki/noto-sans-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
 
   :root {
     --grafit: #15181c;
+    --grafit-2: #1e2227;
+    --linia: #3d444b;
     --pomarancz: #ff6a1f;
     --jasny: #f4f5f3;
-    --bok: max(clamp(20px, 4vw, 56px), calc((100% - 1480px) / 2));
+    --szary: #b4bbc1;
+    --bok: max(clamp(16px, 4vw, 56px), calc((100% - 1480px) / 2));
+    --odstep: clamp(64px, 8vw, 120px);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--grafit); color: var(--jasny); font: 400 17px/1.5 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
-  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3, p, ul { margin: 0; }
   h1, h2, h3, .logo { font-weight: 900; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
   img { display: block; width: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  section[id] { scroll-margin-top: 12px; }
 
-  .przycisk { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 28px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background .2s; }
+  .przycisk { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; padding: 10px 28px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background .2s; }
   .przycisk:hover { background: #ff8a4d; }
   .przycisk:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .przycisk.obrys { background: none; color: var(--jasny); box-shadow: inset 0 0 0 2px var(--linia); }
+  .przycisk.obrys:hover { box-shadow: inset 0 0 0 2px var(--pomarancz); color: var(--pomarancz); }
 
-  .gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px var(--bok); }
-  .logo { font-size: clamp(18px, 5vw, 23px); white-space: nowrap; letter-spacing: -.035em; }
-  .gora .przycisk { min-height: 44px; padding: 6px clamp(14px, 4vw, 20px); font-size: 15px; }
+  /* Góra i menu */
+  .gora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 12px; padding: 14px var(--bok); }
+  .logo { font-size: clamp(19px, 5vw, 23px); white-space: nowrap; letter-spacing: -.035em; text-decoration: none; }
+  .gora > .przycisk { min-height: 44px; padding: 6px 18px; font-size: 15px; }
+  .gora nav { order: 3; width: 100%; }
+  .menu { display: flex; gap: 4px; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .menu li { flex: 1 1 auto; }
+  .menu a { display: grid; place-items: center; min-height: 44px; padding: 0 8px; border: 2px solid var(--linia); border-radius: 99px; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+
+  /* Pasek sezonowy */
+  .sezon { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px var(--bok); background: #23282e; border-bottom: 1px solid var(--linia); font-size: 15px; line-height: 1.35; }
+  .sezon[hidden] { display: none; }
+  .sezon-et { padding: 2px 10px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .sezon span:nth-child(2) { flex: 1 1 22ch; color: #e3e6e8; }
+  .sezon a { color: var(--pomarancz); font-weight: 800; text-decoration: none; white-space: nowrap; padding: 6px 0; }
+  .sezon a::after { content: " →"; }
+  .sezon a:hover { text-decoration: underline; }
+
+  /* Nadtytuł */
+  .nadtytul { margin-bottom: 14px; color: var(--pomarancz); font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Mapka obszaru */
+  .mapa { margin: 0; padding: 14px; border-radius: 16px; background: rgba(30,34,39,.9); }
+  .mapa svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .mapa figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--szary); }
+  .kropka-pom, .kropka-obrys { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,106,31,.35); border: 2px solid var(--pomarancz); }
+  .kropka-obrys { background: none; border-style: dashed; margin-left: 10px; }
+
+  /* Przyklejony „Zadzwoń” (telefon) */
+  .zadzwon { position: fixed; right: 14px; bottom: 14px; z-index: 6; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 18px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 8px 28px rgba(0,0,0,.5); transform: translateY(150%); transition: transform .25s; }
+  .zadzwon svg { width: 22px; height: 22px; }
+  .zadzwon.widoczny { transform: none; }
+  .zadzwon:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .menu a:hover { border-color: var(--pomarancz); color: var(--pomarancz); }
 
   /* Otwarcie: pasy zdjęć o różnej wysokości, które linia wyrównuje */
-  .otwarcie { padding: clamp(24px, 3.5vw, 48px) var(--bok) 0; }
-  h1 { font-size: clamp(44px, 12.2vw, 92px); }
-  .pod { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: clamp(20px, 2.4vw, 32px); }
+  .otwarcie { overflow: hidden; padding: clamp(20px, 3.5vw, 48px) var(--bok) 0; }
+  h1 { font-size: clamp(42px, 12.2vw, 92px); }
+  .pod { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: clamp(18px, 2.4vw, 32px); }
   .pod p { max-width: 34ch; text-wrap: balance; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; color: #d9dcde; }
-  .pasy { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); height: clamp(300px, 50vh, 520px); margin-top: 12px; }
+  .pod .przyciski { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pasy { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); height: clamp(280px, 50vh, 520px); margin-top: 12px; }
   .pasy img { height: 100%; min-width: 0; clip-path: inset(22% 0 0 0); }
   .pasy::after { content: ""; position: absolute; left: -100vw; right: -100vw; top: calc(22% - 6px); height: 6px; background: var(--pomarancz); }
-  .otwarcie { overflow: hidden; }
 
-  .uslugi { padding: clamp(64px, 8vw, 120px) var(--bok); }
+  /* Usługi */
+  .uslugi { padding: var(--odstep) var(--bok); }
   h2 { font-size: clamp(40px, 6vw, 80px); }
-  .lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.2vw, 32px); margin: clamp(28px, 3.5vw, 48px) 0 0; padding: 0; list-style: none; }
-  .lista img { height: auto; aspect-ratio: 4 / 3; border-radius: 6px; }
-  h3 { margin: 20px 0 10px; font-size: clamp(22px, 2.1vw, 29px); line-height: 1.1; letter-spacing: -.035em; }
-  .lista p { max-width: 34ch; color: #c9cdd0; }
+  .wstep { margin-top: 14px; max-width: 40ch; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.4; color: #d5d9dc; }
+  .koszenie { display: grid; gap: 20px; margin-top: clamp(28px, 3.5vw, 48px); padding: 14px; border-radius: 16px; background: var(--grafit-2); }
+  .koszenie > img { height: auto; aspect-ratio: 16 / 10; border-radius: 10px; }
+  .koszenie h3 { font-size: clamp(26px, 2.6vw, 36px); }
+  .warianty { display: grid; gap: 16px; margin-top: 16px; padding: 0; list-style: none; }
+  .warianty li { padding-left: 16px; border-left: 3px solid var(--pomarancz); }
+  .warianty b { display: block; font-size: 18px; line-height: 1.25; }
+  .warianty p { margin-top: 4px; color: #c9cdd0; }
+  .lista { display: grid; gap: 40px; margin: clamp(40px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
+  .lista img, .zima-grafika { height: auto; aspect-ratio: 4 / 3; border-radius: 10px; }
+  .lista h3 { margin: 20px 0 10px; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.1; letter-spacing: -.035em; }
+  .lista p { max-width: 38ch; color: #c9cdd0; }
+  .zima-grafika { display: grid; place-items: center; background: radial-gradient(circle at 70% 25%, #39414a, #20252b 70%); }
+  .zima-grafika svg { width: 38%; height: auto; }
+  .zima-grafika.jesien { background: radial-gradient(circle at 70% 25%, #4a3a2e, #221e1b 72%); }
+  .plakietka { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-size: 13px; font-weight: 800; letter-spacing: 0; vertical-align: middle; }
 
-  .omnie { padding: clamp(64px, 8vw, 120px) var(--bok); background: var(--pomarancz); color: var(--grafit); }
-  .omnie p { max-width: 27em; font-size: clamp(26px, 3.7vw, 50px); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; text-wrap: pretty; }
+  /* O mnie */
+  .omnie { padding: var(--odstep) var(--bok); background: var(--pomarancz); color: var(--grafit); }
+  .omnie p { max-width: 27em; font-size: clamp(24px, 3.4vw, 46px); font-weight: 600; line-height: 1.22; letter-spacing: -.03em; text-wrap: pretty; }
+  .omnie p + p { margin-top: .7em; font-size: clamp(19px, 2vw, 26px); font-weight: 500; letter-spacing: -.01em; }
 
-  .kontakt { position: relative; display: grid; align-content: end; min-height: min(80vh, 680px); padding: clamp(80px, 9vw, 140px) var(--bok) 40px; color: #fff; isolation: isolate; }
-  .kontakt img { position: absolute; inset: 0; z-index: -2; height: 100%; object-position: 50% 45%; }
-  .kontakt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(21,24,28,.95) 25%, rgba(21,24,28,.45)); }
+  /* Jak pracuję */
+  .zasady { padding: var(--odstep) var(--bok); }
+  .kafle { display: grid; gap: 12px; margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; counter-reset: kafel; }
+  .kafle li { position: relative; padding: 24px 22px 26px; border-radius: 16px; background: var(--grafit-2); border-top: 4px solid var(--pomarancz); counter-increment: kafel; }
+  .kafle li::before { content: "0" counter(kafel); display: block; margin-bottom: 14px; color: var(--pomarancz); font-size: 15px; font-weight: 900; letter-spacing: .08em; }
+  .kafle h3 { font-size: clamp(23px, 2vw, 28px); line-height: 1.1; letter-spacing: -.035em; }
+  .kafle p { margin-top: 10px; color: #c9cdd0; }
+  .opinie { display: grid; gap: 12px; margin-top: 40px; }
+
+  /* Wycena */
+  .wycena { padding: var(--odstep) var(--bok); background: #101316; }
+  .wycena .wstep { margin-bottom: clamp(24px, 3vw, 40px); }
+
+  /* Kontakt */
+  .kontakt { position: relative; display: grid; gap: 28px; padding: var(--odstep) var(--bok) 48px; color: #fff; isolation: isolate; }
+  .kontakt > img { position: absolute; inset: 0; z-index: -2; height: 100%; object-position: 50% 45%; }
+  .kontakt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(21,24,28,.96) 55%, rgba(21,24,28,.7)); }
   .kontakt h2 { font-size: clamp(42px, 8vw, 108px); }
-  .dane { margin-top: clamp(20px, 2.5vw, 32px); font-size: clamp(19px, 2.7vw, 36px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; color: var(--pomarancz); overflow-wrap: anywhere; }
-  .dopisek { margin-top: clamp(32px, 5vw, 64px); font-size: 15px; color: #e3e6e8; }
+  .kto { margin-top: 14px; font-size: clamp(19px, 2vw, 24px); color: #e3e6e8; }
+  .akcje { display: grid; gap: 12px; }
+  .akcja { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; min-height: 84px; padding: 14px 22px; border-radius: 18px; background: var(--pomarancz); color: var(--grafit); text-decoration: none; transition: background .2s; }
+  .akcja:hover { background: #ff8a4d; }
+  .akcja svg { grid-row: span 2; width: 34px; height: 34px; }
+  .akcja b { font-size: 22px; line-height: 1.1; }
+  .akcja span { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+  .akcja.ciemna { background: rgba(41,46,52,.92); color: #fff; box-shadow: inset 0 0 0 2px var(--pomarancz); }
+  .akcja.ciemna:hover { background: #333940; }
+  .akcja.ciemna svg { color: var(--pomarancz); }
+  .akcja:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .info { display: grid; gap: 12px; margin: 0; }
+  .info div { padding: 18px 20px; border-radius: 16px; background: rgba(30,34,39,.88); }
+  .info dt { margin-bottom: 6px; color: var(--pomarancz); font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .info dd { margin: 0; font-size: 17px; line-height: 1.5; }
+  .info dd small { color: var(--szary); font-size: 14px; }
+  .dopisek { font-size: 14px; color: #c9cdd0; }
+  .info .adres { box-shadow: inset 0 0 0 2px var(--pomarancz); }
+  .info .adres dd { font-size: 20px; font-weight: 800; line-height: 1.35; }
 
+  /* Pytania */
+  .faq { padding: var(--odstep) var(--bok); }
+  .pytania { display: grid; gap: 10px; max-width: 860px; margin-top: clamp(24px, 3vw, 40px); }
+  .pytania details { border-radius: 14px; background: var(--grafit-2); }
+  .pytania summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 14px 20px; font-size: 18px; font-weight: 700; line-height: 1.3; cursor: pointer; list-style: none; }
+  .pytania summary::-webkit-details-marker { display: none; }
+  .pytania summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--pomarancz); color: var(--grafit); font-size: 22px; font-weight: 800; transition: transform .2s; }
+  .pytania details[open] summary::after { transform: rotate(45deg); }
+  .pytania summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 14px; }
+  .pytania details p { padding: 0 20px 20px; color: #c9cdd0; max-width: 62ch; }
+
+  /* Stopka */
+  .stopka { display: grid; gap: 10px; padding: 36px var(--bok) 100px; border-top: 4px solid var(--pomarancz); background: #101316; }
+  .stopka .logo { font-size: 22px; }
+  .stopka address { font-style: normal; font-size: 16px; line-height: 1.6; color: #d5d9dc; }
+  .stopka a { color: var(--jasny); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+  .stopka a:hover { color: var(--pomarancz); }
+  .stopka-godziny { font-size: 14px; color: var(--szary); }
+
+  @media (min-width: 640px) {
+    .akcje { grid-template-columns: 1fr 1fr; }
+    .info { grid-template-columns: repeat(3, 1fr); }
+    .kafle { grid-template-columns: 1fr 1fr; }
+    .lista { grid-template-columns: 1fr 1fr; gap: 40px clamp(18px, 2.2vw, 32px); }
+  }
+  @media (min-width: 760px) {
+    .gora { flex-wrap: nowrap; }
+    .gora nav { order: 0; width: auto; margin-left: auto; }
+    .menu a { padding: 0 16px; border-color: transparent; }
+    .zadzwon { display: none; }
+    .menu a:hover { border-color: var(--linia); }
+  }
   @media (min-width: 900px) {
     h1 { font-size: min(7.35vw, 118px); white-space: nowrap; }
     .pod p { max-width: none; }
+    .koszenie { grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 3vw, 48px); align-items: center; padding: 18px; }
+    .koszenie > img { height: 100%; aspect-ratio: auto; min-height: 360px; }
+    .koszenie > div { padding: 12px 12px 12px 0; }
+    .kafle { grid-template-columns: repeat(4, 1fr); }
+    .stopka { grid-template-columns: auto 1fr auto; align-items: end; column-gap: 40px; padding-bottom: 40px; }
+    .kontakt { grid-template-columns: 1.15fr 1fr; grid-template-areas: "nag nag" "akcje mapa" "info mapa" "dop dop"; align-items: start; column-gap: clamp(28px, 4vw, 64px); row-gap: 24px; }
+    .kontakt::before { background: linear-gradient(90deg, rgba(21,24,28,.96) 40%, rgba(21,24,28,.7)); }
+    .kontakt .naglowek { grid-area: nag; }
+    .akcje { grid-area: akcje; grid-template-columns: 1fr; }
+    .mapa { grid-area: mapa; align-self: stretch; display: grid; align-content: center; }
+    .info { grid-area: info; grid-template-columns: repeat(3, 1fr); }
+    .dopisek { grid-area: dop; }
+  }
+  @media (min-width: 1100px) {
+    .lista { grid-template-columns: repeat(4, 1fr); }
   }
   @media (max-width: 640px) {
-    .pasy { grid-template-columns: repeat(4, 1fr); height: 300px; }
+    .pasy { grid-template-columns: repeat(4, 1fr); height: 280px; }
     .pasy img:nth-child(5) { position: absolute; visibility: hidden; }
-    .lista { grid-template-columns: 1fr; gap: 40px; }
-    .kontakt { min-height: 500px; }
-    .kontakt::before { background: linear-gradient(to top, rgba(21,24,28,.94) 60%, rgba(21,24,28,.6)); }
+    .pod .przyciski, .pod .przycisk { width: 100%; }
+    .pod .przyciski { display: grid; grid-template-columns: 1fr 1fr; }
+    .pod .przycisk { padding: 10px 14px; }
   }
 
   /* Wyrównanie odtwarza się raz, po otwarciu strony */
@@ -102,16 +243,31 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .przycisk { transition: none; }
+    .przycisk, .akcja { transition: none; }
   }
 </style>
 </head>
 <body>
 
+<!-- Pasek sezonowy: treść zmienia się sama według miesiąca (skrypt na dole pliku) -->
+<p class="sezon" id="sezon" hidden>
+  <span class="sezon-et" id="sezon-et">Teraz</span>
+  <span id="sezon-tekst"></span>
+  <a href="#wycena" id="sezon-link">Policz</a>
+</p>
+
 <header class="gora">
   <!-- LOGO -->
-  <span class="logo">Ogród na Równo</span>
-  <a class="przycisk" href="#kontakt">Napisz do mnie</a>
+  <a class="logo" href="#">Ogród na Równo</a>
+  <nav aria-label="Menu">
+    <ul class="menu">
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#wycena">Wycena</a></li>
+      <li><a href="#dlaczego">Dlaczego my</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="przycisk" href="tel:+48000000000">Zadzwoń</a>
 </header>
 
 <main>
@@ -119,7 +275,10 @@
     <h1>Znowu sobota z&nbsp;kosiarką?</h1>
     <div class="pod">
       <p>Daj spokój. Ja skoszę, a&nbsp;Ty rozpal grilla.</p>
-      <a class="przycisk" href="#kontakt">Napisz do mnie</a>
+      <div class="przyciski">
+        <a class="przycisk" href="#wycena">Policz cenę</a>
+        <a class="przycisk obrys" href="#kontakt">Kontakt</a>
+      </div>
     </div>
     <div class="pasy" role="img" aria-label="Pasy zdjęć wyrównane pomarańczową linią: trawnik, żywopłot, kosiarka, korona drzewa i aleja z żywopłotami">
       <img src="zdjecia/ogrod.jpg" alt="" style="--n:0;--start:12%">
@@ -130,44 +289,261 @@
     </div>
   </section>
 
-  <section class="uslugi" aria-labelledby="co-robie">
+  <section class="uslugi" id="uslugi" aria-labelledby="co-robie">
     <h2 id="co-robie">Co robię</h2>
+    <p class="wstep">Od wiosny do jesieni ogród, zimą śnieg. Przyjeżdżam z własnym sprzętem.</p>
+
+    <article class="koszenie">
+      <img src="zdjecia/trawnik.jpg" width="1200" height="675" style="object-position:62% 50%" alt="Kosiarka na trawniku w ogrodzie z kwiatami i drzewami">
+      <div>
+        <h3>Koszenie trawy</h3>
+        <ul class="warianty">
+          <li>
+            <b>Trawniki kosiarką</b>
+            <p>Małe i&nbsp;średnie trawniki przy domu. Koszę raz albo regularnie przez cały sezon. Skoszoną trawę mogę zabrać.</p>
+          </li>
+          <li>
+            <b>Ranty podkaszarką</b>
+            <p>Przy płocie, wokół drzew i&nbsp;przy rabatach kosiarka nie dojedzie. Tam wchodzę z&nbsp;podkaszarką, żeby brzegi nie odstawały od reszty.</p>
+          </li>
+          <li>
+            <b>Duży teren traktorkiem</b>
+            <p>Działki, sady i&nbsp;łąki od ok. 1500&nbsp;m². Traktorek kosi szybko, więc za metr płacisz mniej.</p>
+          </li>
+          <li>
+            <b>Wertykulacja i&nbsp;nawożenie</b>
+            <p>Mech i&nbsp;żółte placki na trawniku? Przeczeszę go i&nbsp;nawiozę. Wiosną odbije gęsty.</p>
+          </li>
+        </ul>
+      </div>
+    </article>
+
     <ul class="lista">
       <li>
         <img src="zdjecia/zywoplot.jpg" width="1300" height="867" style="object-position:40% 50%" alt="Nożyce do żywopłotu przycinają gęsty zielony krzew">
-        <h3>Podcinanie żywopłotów</h3>
-        <p>Miał zasłaniać od sąsiada, a&nbsp;zasłania już pół ogrodu? Przytnę.</p>
-      </li>
-      <li>
-        <img src="zdjecia/trawnik.jpg" width="1200" height="675" style="object-position:62% 50%" alt="Kosiarka na trawniku w ogrodzie z kwiatami i drzewami">
-        <h3>Koszenie trawników</h3>
-        <p>Trawa rośnie szybciej, niż masz wolne? Wpadnę i&nbsp;skoszę.</p>
+        <h3>Przycinanie żywopłotów</h3>
+        <p>Miał zasłaniać od sąsiada, a&nbsp;zasłania już pół ogrodu? Przytnę go z&nbsp;boków i&nbsp;z&nbsp;góry, także wysoki. Ścinki sprzątam.</p>
       </li>
       <li>
         <img src="zdjecia/drzewo.jpg" width="1200" height="800" style="object-position:48% 50%" alt="Osoba w kasku i uprzęży tnie piłą gałąź drzewa nad dachem">
         <h3>Cięcie drzew</h3>
-        <p>Gałęzie wiszą nad dachem albo zabierają światło? Pokaż mi które.</p>
+        <p>Gałęzie wiszą nad dachem albo zabierają światło? Tnę drzewa owocowe i&nbsp;ozdobne, usuwam suche konary. Na życzenie tnę piłą spalinową, także większe drzewa, i&nbsp;robię wycinkę.</p>
+      </li>
+      <li>
+        <div class="zima-grafika jesien" role="img" aria-label="Jesienny liść">
+          <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M50 92V40" stroke="#fff" stroke-width="5"/>
+            <path d="M50 14C30 26 22 44 26 60c4 14 16 20 24 20s20-6 24-20c4-16-4-34-24-46z" fill="#ff6a1f" stroke="none"/>
+            <path d="M50 22v56M50 46l-14-10M50 46l14-10M50 62l-16-8M50 62l16-8" stroke="#15181c" stroke-width="3.5"/>
+          </svg>
+        </div>
+        <h3>Liście <span class="plakietka">jesień</span></h3>
+        <p>Grabię i&nbsp;wywożę liście z&nbsp;trawnika, rabat i&nbsp;podjazdu. Raz albo kilka razy w&nbsp;sezonie, zanim przygniotą trawę.</p>
+      </li>
+      <li>
+        <div class="zima-grafika" role="img" aria-label="Płatek śniegu">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+            <g id="ramie"><path d="M50 6v88"/><path d="M50 22l-10-10M50 22l10-10M50 78l-10 10M50 78l10 10"/></g>
+            <use href="#ramie" transform="rotate(60 50 50)"/>
+            <use href="#ramie" transform="rotate(120 50 50)"/>
+            <circle cx="50" cy="50" r="7" fill="#ff6a1f" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Odśnieżanie <span class="plakietka">zima</span></h3>
+        <p>Podjazd i&nbsp;chodnik przy domu albo parking firmy czy wspólnoty. Jednorazowo po dużym opadzie albo w&nbsp;abonamencie na sezon. Wtedy przyjeżdżam sam, kiedy spadnie śnieg.</p>
       </li>
     </ul>
   </section>
 
+  <section class="wycena" id="wycena" aria-labelledby="ile">
+    <h2 id="ile">Ile to kosztuje?</h2>
+    <p class="wstep">Zaznacz, co mam zrobić. Cena przelicza się od razu, a&nbsp;zapytanie wyślesz jednym przyciskiem.</p>
+    <div class="kalk" id="kalkulator" data-zdjecia="zdjecia/"></div>
+  </section>
+
+  <section class="zasady" id="dlaczego" aria-labelledby="jak-pracuje">
+    <p class="nadtytul">Dlaczego my</p>
+    <h2 id="jak-pracuje">Pracuję tak, żebyś zadzwonił znowu</h2>
+    <ul class="kafle">
+      <li>
+        <h3>Cena bez niespodzianek</h3>
+        <p>Kwotę znasz, zanim zacznę. Na rachunku nie ma nic, o&nbsp;czym nie rozmawialiśmy.</p>
+      </li>
+      <li>
+        <h3>Sprzątam po sobie</h3>
+        <p>Trawa, gałęzie i&nbsp;ścinki znikają razem ze mną. Zostaje czysty ogród.</p>
+      </li>
+      <li>
+        <h3>Termin to termin</h3>
+        <p>Umawiamy się na wtorek, przyjeżdżam we wtorek. Gdy leje, dzwonię i&nbsp;ustalamy nowy dzień.</p>
+      </li>
+      <li>
+        <h3>Coś nie gra? Poprawiam</h3>
+        <p>Jeśli coś Ci się nie podoba, wracam i&nbsp;poprawiam bez dopłaty.</p>
+      </li>
+    </ul>
+
+    <!-- OPINIE
+         Miejsce na PRAWDZIWE opinie klientów (za ich zgodą). Nie wpisuj zmyślonych.
+         Żeby włączyć: wpisz treść, imię i miejscowość, a potem usuń linie z <!- - i - -> (bez spacji).
+         Wygląd opinii trzeba będzie dodać w stylach (.opinie blockquote).
+    <div class="opinie">
+      <blockquote>
+        <p>Treść opinii klienta.</p>
+        <footer>Imię, miejscowość</footer>
+      </blockquote>
+    </div>
+    -->
+  </section>
+
   <section class="omnie" aria-label="O mnie">
     <!-- O MNIE -->
-    <p>Cześć, tu Arkadiusz Mielnik. Wieloletnie doświadczenie ze Szwajcarii przywiozłem do Przemyśla. Teraz zadbam o&nbsp;Twój ogród.</p>
+    <p>Cześć, tu Arkadiusz Mielnik. Mam wieloletnie doświadczenie w&nbsp;Szwajcarii, gdzie krzywo przycięty żywopłot widzi cała ulica.</p>
+    <p>Robotę robię porządnie albo wcale. A&nbsp;jak widzę, że jesteś zadowolony, to wiem, po co to robię.</p>
+  </section>
+
+  <section class="faq" id="pytania" aria-labelledby="faq-tytul">
+    <h2 id="faq-tytul">Pytania</h2>
+    <div class="pytania">
+      <details>
+        <summary>Czy cena z&nbsp;kalkulatora jest ostateczna?</summary>
+        <p>Nie, to widełki. Dokładną kwotę podam po obejrzeniu miejsca, zanim zacznę.</p>
+      </details>
+      <details>
+        <summary>Co z&nbsp;gałęziami, trawą i&nbsp;liśćmi?</summary>
+        <p>Jeśli zaznaczysz wywóz, zabieram wszystko ze sobą. Możesz też zostawić je na kompost.</p>
+      </details>
+      <details>
+        <summary>Czy wycinkę drzewa trzeba zgłosić?</summary>
+        <p>Większe drzewo na prywatnej działce zwykle tak, w&nbsp;gminie. Liczy się obwód pnia na wysokości 5&nbsp;cm: ponad 50&nbsp;cm, a&nbsp;dla topoli, wierzb i&nbsp;niektórych klonów ponad 80&nbsp;cm. Sprawdzimy to razem przed pracą.</p>
+      </details>
+      <details>
+        <summary>Jak działa abonament na odśnieżanie?</summary>
+        <p>Płacisz co miesiąc od grudnia do marca. Po każdym opadzie przyjeżdżam sam, nie musisz dzwonić.</p>
+      </details>
+    </div>
   </section>
 
   <section class="kontakt" id="kontakt" aria-labelledby="kiedy">
     <img src="zdjecia/ogrod.jpg" alt="">
-    <h2 id="kiedy">To co, kiedy wpadam?</h2>
-    <p class="dane">
-      <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: telefon -->
-      000 000 000<br>
-      <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: e-mail -->
-      arkadiusz.mielnik@example.com
-    </p>
-    <p class="dopisek">Telefon i&nbsp;e-mail są przykładowe. Zdjęcia poglądowe. Przemyśl i&nbsp;okolice.</p>
+    <div class="naglowek">
+      <h2 id="kiedy">To co, kiedy wpadam?</h2>
+      <!-- KONTAKT -->
+      <p class="kto">Arkadiusz Mielnik. Zadzwoń albo napisz. Jeśli nie odbiorę, oddzwonię.</p>
+    </div>
+
+    <div class="akcje">
+      <a class="akcja" href="tel:+48000000000">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        <b>Zadzwoń</b>
+        <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: telefon -->
+        <span>000 000 000</span>
+      </a>
+      <a class="akcja ciemna" href="mailto:arkadiusz.mielnik@example.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <b>Napisz</b>
+        <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: e-mail -->
+        <span>arkadiusz.mielnik@example.com</span>
+      </a>
+    </div>
+
+    <figure class="mapa">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="mapa-opis">
+        <title id="mapa-opis">Uproszczona mapka: pinezka „Tu jestem” na ul. Ogrodowej 1 w Przemyślu, wokół okręgi 15 i 30 km z okolicznymi miejscowościami</title>
+        <circle cx="200" cy="150" r="125" fill="rgba(255,106,31,.07)" stroke="#ff6a1f" stroke-width="2" stroke-dasharray="6 7"/>
+        <circle cx="200" cy="150" r="62" fill="rgba(255,106,31,.14)" stroke="#ff6a1f" stroke-width="2"/>
+        <path d="M272 5C262 60 278 110 266 150S274 240 264 295" fill="none" stroke="#6b737b" stroke-width="2" stroke-dasharray="2 6"/>
+        <text x="280" y="290" fill="#8d959c" font-size="12">granica</text>
+        <g fill="#f4f5f3" font-size="13" font-weight="600">
+          <circle cx="214" cy="122" r="4"/><text x="222" y="118">Żurawica</text>
+          <circle cx="254" cy="146" r="4"/><text x="262" y="150">Medyka</text>
+          <circle cx="158" cy="163" r="4"/><text x="150" y="168" text-anchor="end">Krasiczyn</text>
+          <circle cx="183" cy="117" r="4"/><text x="175" y="113" text-anchor="end">Orły</text>
+          <circle cx="208" cy="208" r="4"/><text x="216" y="213">Fredropol</text>
+          <circle cx="213" cy="46" r="4"/><text x="221" y="42">Radymno</text>
+          <circle cx="83" cy="129" r="4"/><text x="83" y="119" text-anchor="middle">Dubiecko</text>
+          <circle cx="98" cy="213" r="4"/><text x="98" y="205" text-anchor="middle">Bircza</text>
+        </g>
+        <!-- Pinezka „Tu jestem” – DANE PRZYKŁADOWE: adres -->
+        <path d="M200 152c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#ff6a1f" stroke="#15181c" stroke-width="3"/>
+        <circle cx="200" cy="133" r="4" fill="#15181c"/>
+        <path d="M200 154V236" stroke="#ff6a1f" stroke-width="2"/>
+        <rect x="116" y="236" width="168" height="44" rx="10" fill="#15181c" stroke="#ff6a1f" stroke-width="2"/>
+        <g text-anchor="middle">
+          <text x="200" y="255" fill="#ff6a1f" font-size="15" font-weight="900">Tu jestem</text>
+          <text x="200" y="271" fill="#fff" font-size="12" font-weight="600">ul. Ogrodowa 1, Przemyśl</text>
+        </g>
+      </svg>
+      <figcaption><span class="kropka-pom"></span> do 15&nbsp;km &nbsp; <span class="kropka-obrys"></span> do 30&nbsp;km i&nbsp;dalej</figcaption>
+    </figure>
+
+    <dl class="info">
+      <div class="adres">
+        <dt>Adres</dt>
+        <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: adres -->
+        <dd>ul. Ogrodowa 1<br>37-700 Przemyśl</dd>
+      </div>
+      <div>
+        <dt>Godziny</dt>
+        <dd>Pon.–pt. 8:00–16:00<br><small>Odśnieżanie po opadach także wcześniej.</small></dd>
+      </div>
+      <div>
+        <dt>Gdzie pracuję</dt>
+        <dd>Przemyśl i&nbsp;okolice, dalej też dojadę<br><small>Koszt dojazdu policzy kalkulator.</small></dd>
+      </div>
+    </dl>
+
+    <p class="dopisek">Telefon, e-mail i&nbsp;adres są przykładowe. Zdjęcia poglądowe.</p>
   </section>
 </main>
 
+<footer class="stopka">
+  <p class="logo">Ogród na Równo</p>
+  <!-- DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ: adres, telefon, e-mail -->
+  <address>
+    Arkadiusz Mielnik<br>
+    ul. Ogrodowa 1, 37-700 Przemyśl<br>
+    <a href="tel:+48000000000">000 000 000</a> · <a href="mailto:arkadiusz.mielnik@example.com">arkadiusz.mielnik@example.com</a>
+  </address>
+  <p class="stopka-godziny">Pon.–pt. 8:00–16:00</p>
+</footer>
+
+<!-- Przyklejony przycisk na telefonie -->
+<a class="zadzwon" id="zadzwon" href="tel:+48000000000" aria-label="Zadzwoń: 000 000 000">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+  Zadzwoń
+</a>
+
+<script src="ceny.js"></script>
+<script>
+  // Pasek sezonowy i domyślna zakładka kalkulatora według miesiąca
+  (function () {
+    var m = new Date().getMonth() + 1;
+    var zima = m === 12 || m <= 3;
+    var teksty = zima
+      ? ['Zima', 'Odśnieżanie podjazdów, chodników i parkingów. Jednorazowo albo abonament na sezon.', 'Policz odśnieżanie']
+      : m >= 9
+        ? ['Jesień', 'Grabienie i wywóz liści, ostatnie koszenie i cięcie drzew przed zimą.', 'Policz cenę']
+        : ['Sezon', 'Koszenie i żywopłoty. Stała opieka na cały sezon 10% taniej.', 'Policz cenę'];
+    document.getElementById('sezon-et').textContent = teksty[0];
+    document.getElementById('sezon-tekst').textContent = teksty[1];
+    document.getElementById('sezon-link').textContent = teksty[2];
+    document.getElementById('sezon').hidden = false;
+    document.getElementById('kalkulator').dataset.tryb = zima ? 'zima' : 'ogrod';
+  })();
+</script>
+<script src="kalkulator-wyceny/kalkulator.js"></script>
+<script>
+  // Przycisk „Zadzwoń” na telefonie: pokazuje się po przewinięciu, chowa przy kalkulatorze i kontakcie
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var b = document.getElementById('zadzwon');
+    var stan = {};
+    var ustaw = function () { b.classList.toggle('widoczny', !stan.gora && !stan.wycena && !stan.kontakt); };
+    [['gora', '.gora'], ['wycena', '#wycena'], ['kontakt', '#kontakt']].forEach(function (p) {
+      new IntersectionObserver(function (e) { stan[p[0]] = e[0].isIntersecting; ustaw(); }).observe(document.querySelector(p[1]));
+    });
+  })();
+</script>
 </body>
 </html>
