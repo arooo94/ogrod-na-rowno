@@ -6,6 +6,27 @@ Ceny są w pliku `ceny.js`. Korzystają z niego strona główna i osobny kalkula
 
 Przed publikacją warto porównać je z 2–3 lokalnymi firmami i poprawić `ceny.js`.
 
+## Porównanie z Podkarpaciem (20.12.2026) – aktualne stawki w `ceny.js`
+
+Sprawdzone cenniki 2026 dla Przemyśla, Rzeszowa i województwa podkarpackiego oraz cenniki firm z regionu. Kwoty brutto, jeśli źródło nie mówi inaczej.
+
+| Usługa | Podkarpacie 2026 (źródła) | Było | Jest teraz |
+|---|---|---|---|
+| Koszenie kosiarką | Przemyśl 0,66 zł/m² brutto, Rzeszów 0,62 zł/m² netto ([kb.pl Przemyśl](https://kb.pl/cenniki/miejskie/koszenie-trawy/przemysl/), [kb.pl Rzeszów](https://kb.pl/cenniki/miejskie/koszenie-trawy/rzeszow/), 29.04.2026); Rzeszów 0,50–2 zł/m² ([fixly.pl](https://fixly.pl/kategoria/koszenie-trawy/rzeszow)) | 0,40–0,65 | **0,50–0,80 zł/m²** |
+| Koszenie traktorkiem | firma z Głogowa Młp./Rzeszowa 0,20–0,30 zł/m² ([koszenietraw.rzeszow.pl](https://koszenietraw.rzeszow.pl/)); Przemyśl, kosiarka rotacyjna 2080 zł/ha (kb.pl) | 0,20–0,35 | bez zmian |
+| Ranty podkaszarką | Przemyśl kosa spalinowa 1,42 zł/m² (kb.pl); Rzeszów 1,20–1,50 zł/m² (koszenietraw.rzeszow.pl) | 1–2 zł/mb | **1,20–1,80 zł/mb** |
+| Żywopłot | podkarpackie 14,36–18,86 zł/mb, do 1,8 m ([kb.pl](https://kb.pl/cenniki/przycinanie-zywoplotow/), 26.11.2026) | 12–17 / 13–22 / 20–35 | **13–16 / 15–20 / 20–30 zł/mb** |
+| Cięcie drzew | podkarpackie, cięcie w koronie: obwód do 125 cm 527 zł, do 250 cm 594 zł ([kb.pl](https://kb.pl/cenniki/miejskie/wycinka-drzew/podkarpackie/)); firma z regionu: cięcia sanitarne 350–650 zł, korekta korony 500–950 zł ([mobilnyalpinista.com.pl](https://mobilnyalpinista.com.pl/cennik)) | średnie 200–350, duże 400–800 | **średnie 250–450, duże 450–900 zł** (małe bez zmian 100–250) |
+| Wycinka | podkarpackie: owocowe do 62 cm 245 zł, do 95 cm 239 zł, 96–125 cm 733 zł, alpinistycznie 1410–1970 zł (kb.pl); wycinka sekcyjna 8–12 m 900–1400 zł (mobilnyalpinista.com.pl) | 150–300 / 300–700 / 700–2000 | **200–300 / 400–750 / 900–1800 zł** |
+| Grabienie liści | Przemyśl od 33 zł za 50 m², czyli od 0,66 zł/m² ([naprawek.pl](https://www.naprawek.pl/ogrodnik/przemysl)); duże miasta 3,38–3,69 zł/m² (muratordom.pl) | 1,50–3 | **0,80–1,80 zł/m²** |
+| Wertykulacja | Przemyśl 2,30 zł/m² brutto do 100 m² (kb.pl Przemyśl, 29.04.2026); 2,05 zł/m² (domiporta.pl) | 1,50–2,50 | **1,80–2,50 zł/m²** |
+| Odśnieżanie, dom | podkarpackie: ręcznie 57,20 zł/h brutto ([kb.pl](https://kb.pl/cenniki/miejskie/odsniezanie/podkarpackie/)); minimum za przyjazd 150–250 zł (cenauslug.pl) | 2–4 zł/m², min. 100 | **2–4 zł/m², min. 120 zł** |
+| Odśnieżanie, parking/firma | podkarpackie: parkingi i place 4,83 zł/m² brutto (śnieg do 50 cm, kb.pl); mechanicznie 2,50–4,50 zł/m² (cenauslug.pl) | 1,50–2,70, min. 200 | **2,50–4,50 zł/m², min. 250 zł** |
+
+Uwaga: część stron (np. cenauslug.pl dla Krosna, Jarosławia i Sanoka, ok. 2 zł/m² za koszenie) podaje średnie z ofert dla całego kraju, więc ich nie brałem jako głównego punktu odniesienia.
+
+Tabele poniżej to pierwsze zestawienie z 17.12.2026. Tam, gdzie kwoty się różnią, obowiązuje kolumna „Jest teraz” z tabeli powyżej. Od 24.12.2026 cennik strony i wizytówki jest taki sam.
+
 ## Koszenie
 
 | Usługa | Dane ze źródeł | Przyjęte w `ceny.js` |

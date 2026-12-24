@@ -14,6 +14,7 @@ Strona działa bez internetu. Foldery `zdjecia` i `czcionki` muszą leżeć obok
 
 ## Warto wiedzieć
 
+- Artykuł o cenie koszenia trawy jest w folderze `koszenie-trawy-przemysl-cena`.
 - Telefon, e-mail i adres na stronie są przykładowe.
 - Ceny kalkulatora są w jednym pliku `ceny.js`, a ich źródła w `CENY-ZRODLA.md`.
 - Instrukcja zmiany danych i zdjęć jest na początku pliku `index.html`.

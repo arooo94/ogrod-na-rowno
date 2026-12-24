@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ile kosztuje koszenie trawy w Przemyślu? Ceny za m²</title>
+<meta name="description" content="Koszenie trawy w Przemyślu kosztuje od 0,50 do 0,80 zł za m². Zobacz ceny dla 200, 500 i 1000 m² oraz koszt wywozu, dojazdu i podkaszania.">
+<link rel="canonical" href="https://pipslab.pl/ogrod/koszenie-trawy-przemysl-cena/">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#15181c">
+<!--
+  ARTYKUŁ: ile kosztuje koszenie trawy w Przemyślu
+  Kwoty pochodzą z ../ceny.js i są policzone tak samo jak w kalkulatorze (trawnik kosiarką, jednorazowo, 0 km).
+  Po zmianie cen w ceny.js popraw też kwoty tutaj: odpowiedź na górze, tabelę, "Co podnosi cenę" i opis w "description".
+  Zdjęcia i czcionki są wspólne ze stroną główną: ../zdjecia/ i ../czcionki/.
+-->
+<link rel="preload" href="../czcionki/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Noto Sans"; src: url(../czcionki/noto-sans-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Noto Sans"; src: url(../czcionki/noto-sans-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+  :root {
+    --grafit: #15181c; --grafit-2: #1e2227; --linia: #3d444b;
+    --pomarancz: #ff6a1f; --jasny: #f4f5f3; --szary: #b4bbc1; --tekst: #d5d9dc;
+    --bok: max(clamp(16px, 4vw, 56px), calc((100% - 1120px) / 2));
+    --odstep: clamp(52px, 7vw, 96px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--grafit); color: var(--jasny); font: 400 18px/1.6 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, p, table { margin: 0; }
+  h1, h2, h3, .logo { font-weight: 900; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(36px, 6vw, 72px); }
+  h2 { font-size: clamp(30px, 4vw, 48px); }
+  h3 { font-size: clamp(21px, 2vw, 25px); line-height: 1.2; letter-spacing: -.025em; }
+  img { display: block; width: 100%; height: auto; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  section { padding: var(--odstep) var(--bok) 0; }
+  section p { max-width: 64ch; color: var(--tekst); }
+  h2 + p, h2 + .ramka { margin-top: 16px; }
+
+  .przycisk { display: inline-flex; justify-content: center; align-items: center; min-height: 54px; padding: 10px 30px; border-radius: 99px; background: var(--pomarancz); color: var(--grafit); font-weight: 800; font-size: 18px; text-decoration: none; transition: background .2s; }
+  .przycisk:hover { background: #ff8a4d; }
+
+  .gora { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px var(--bok); }
+  .logo { font-size: clamp(19px, 5vw, 23px); white-space: nowrap; text-decoration: none; }
+  .gora .powrot { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--linia); border-radius: 99px; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .gora .powrot:hover { border-color: var(--pomarancz); color: var(--pomarancz); }
+
+  /* Otwarcie: odpowiedź obok zdjęcia, pod pomarańczową linią */
+  .otwarcie { padding-top: clamp(20px, 3.5vw, 48px); }
+  .odpowiedz { display: grid; margin-top: clamp(24px, 3vw, 40px); border-top: 6px solid var(--pomarancz); background: var(--grafit-2); border-radius: 0 0 16px 16px; overflow: hidden; }
+  .odpowiedz > div { padding: clamp(22px, 3vw, 40px); }
+  .odpowiedz img { aspect-ratio: 16 / 10; object-position: 62% 50%; }
+  .cena { font-size: clamp(38px, 5.2vw, 62px); font-weight: 900; line-height: 1.05; letter-spacing: -.045em; color: var(--pomarancz); white-space: nowrap; }
+  .cena small { font-size: .45em; font-weight: 700; letter-spacing: -.01em; color: var(--jasny); }
+  .odpowiedz .cena + p { margin-top: 16px; }
+  .odpowiedz .przycisk { margin-top: 24px; }
+
+  /* Tabele */
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ramka { border-radius: 16px; background: var(--grafit-2); overflow: hidden; }
+  .ramka + p, p + .ramka { margin-top: 20px; }
+  p + p { margin-top: 14px; }
+  th, td { padding: 16px clamp(12px, 2.4vw, 28px); text-align: left; vertical-align: top; line-height: 1.35; }
+  thead th { background: #2a3036; font-size: 15px; font-weight: 700; color: #e3e6e8; vertical-align: bottom; }
+  tbody tr + tr > * { border-top: 1px solid var(--linia); }
+  .koszty tbody th { font-size: clamp(17px, 2vw, 22px); font-weight: 800; white-space: nowrap; }
+  .koszty td { font-size: clamp(17px, 2vw, 22px); font-weight: 700; white-space: nowrap; }
+  .cenniki th { font-weight: 700; }
+  .cenniki td:nth-child(2) { font-weight: 800; white-space: nowrap; }
+  .cenniki td:nth-child(3) { color: var(--tekst); }
+  .cenniki a, .tekst a { text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .cenniki a:hover { color: var(--pomarancz); }
+
+  /* Co podnosi cenę */
+  .powody { display: grid; gap: 28px; margin-top: 28px; }
+  .powody > div { padding-left: 18px; border-left: 3px solid var(--pomarancz); }
+  .powody p { margin-top: 6px; }
+  .powody-uklad { display: grid; gap: 28px; }
+  .powody-uklad img { border-radius: 16px; aspect-ratio: 16 / 10; }
+
+  /* Przycisk do kalkulatora */
+  .policz { margin-top: var(--odstep); padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); background: var(--pomarancz); color: var(--grafit); }
+  .policz p { color: var(--grafit); font-size: 20px; font-weight: 500; }
+  .policz .przycisk { margin-top: 22px; background: var(--grafit); color: #fff; }
+  .policz .przycisk:hover { background: #2a3036; }
+
+  .pytania { display: grid; gap: 32px; margin-top: 28px; }
+  .pytania p { margin-top: 8px; }
+
+  .nauka { margin-top: var(--odstep); padding: 0 var(--bok); }
+  .nauka p { max-width: none; padding: 16px 20px; border-left: 4px solid var(--pomarancz); border-radius: 0 14px 14px 0; background: var(--grafit-2); font-size: 16px; color: #e3e6e8; }
+
+  .stopka { display: grid; gap: 10px; margin-top: 40px; padding: 32px var(--bok) 40px; border-top: 4px solid var(--pomarancz); background: #101316; font-size: 15px; color: var(--tekst); }
+  .stopka .logo { font-size: 22px; color: var(--jasny); }
+  .stopka a:not(.logo) { display: inline-block; padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+  .stopka a:hover { color: var(--pomarancz); }
+
+  @media (min-width: 860px) {
+    .odpowiedz { grid-template-columns: 1.15fr 1fr; }
+    .odpowiedz img { height: 100%; aspect-ratio: auto; min-height: 0; }
+    .powody-uklad { grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: stretch; }
+    .powody-uklad img { height: 100%; aspect-ratio: auto; margin-top: 28px; max-height: calc(100% - 28px); }
+    .pytania { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .cenniki th:first-child { width: 30%; }
+  }
+  @media (max-width: 639px) {
+    .koszty th, .koszty td { padding-left: 12px; padding-right: 6px; }
+    .otwarcie .przycisk, .policz .przycisk { width: 100%; }
+    /* Porównanie cenników: na telefonie każdy wiersz jest osobnym blokiem */
+    .cenniki thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cenniki, .cenniki tbody, .cenniki tr, .cenniki th, .cenniki td { display: block; }
+    .cenniki tr { padding: 18px 16px; }
+    .cenniki tbody tr + tr { border-top: 1px solid var(--linia); }
+    .cenniki tbody tr > * { border: 0; padding: 0; }
+    .cenniki td:nth-child(2) { margin: 4px 0; font-size: 24px; color: var(--pomarancz); }
+  }
+  @media (prefers-reduced-motion: reduce) { .przycisk { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="gora">
+  <a class="logo" href="https://pipslab.pl/ogrod/">Ogród na Równo</a>
+  <a class="powrot" href="https://pipslab.pl/ogrod/">Strona główna</a>
+</header>
+
+<main>
+  <section class="otwarcie">
+    <h1>Ile kosztuje koszenie trawy w&nbsp;Przemyślu?</h1>
+    <div class="odpowiedz">
+      <div>
+        <p class="cena">0,50-0,80 zł <small>za m²</small></p>
+        <p>Koszenie trawnika kosiarką kosztuje w&nbsp;moim kalkulatorze od 0,50 do 0,80&nbsp;zł za m² brutto. Z&nbsp;wywozem trawy wychodzi od 0,56 do 0,92&nbsp;zł za m². Za jedną wizytę płacisz co najmniej 120&nbsp;zł i&nbsp;przy małym trawniku to minimum decyduje o&nbsp;cenie.</p>
+        <a class="przycisk" href="https://pipslab.pl/ogrod/?tryb=ogrod#wycena">Policz swoją cenę</a>
+      </div>
+      <img src="../zdjecia/trawnik-800.webp" srcset="../zdjecia/trawnik-480.webp 480w, ../zdjecia/trawnik-800.webp 800w, ../zdjecia/trawnik-1200.webp 1200w" sizes="(min-width: 860px) 520px, 100vw" width="1200" height="675" alt="Kosiarka spalinowa stoi na zielonym trawniku">
+    </div>
+  </section>
+
+  <section aria-labelledby="koszt">
+    <h2 id="koszt">Koszt dla 200, 500 i&nbsp;1000&nbsp;m²</h2>
+    <p>Kwoty brutto za jedno koszenie kosiarką w&nbsp;Przemyślu, zaokrąglone do 10&nbsp;zł.</p>
+    <div class="ramka">
+      <table class="koszty">
+        <thead><tr><th scope="col">Trawnik</th><th scope="col">Bez wywozu</th><th scope="col">Z&nbsp;wywozem trawy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">200 m²</th><td>120-160 zł</td><td>120-190 zł</td></tr>
+          <tr><th scope="row">500 m²</th><td>250-400 zł</td><td>280-460 zł</td></tr>
+          <tr><th scope="row">1000 m²</th><td>500-800 zł</td><td>560-920 zł</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Na terenie Przemyśla nie doliczam dojazdu. W&nbsp;tabeli nie ma podkaszania brzegów. To wycena orientacyjna, a&nbsp;dokładną kwotę podaję po obejrzeniu trawnika.</p>
+    <p>Od 1500&nbsp;m² taniej wychodzi traktorek: od 0,20 do 0,35&nbsp;zł za m² bez wywozu.</p>
+  </section>
+
+  <section aria-labelledby="powody">
+    <div class="powody-uklad">
+      <div>
+        <h2 id="powody">Co podnosi cenę</h2>
+        <div class="powody">
+          <div>
+            <h3>Wysoka trawa</h3>
+            <p>Zarośnięty trawnik kosi się wolniej, a&nbsp;trawy do zebrania jest więcej. Kalkulator nie pyta o&nbsp;wysokość trawy, więc jeśli dawno nikt u&nbsp;Ciebie nie kosił, napisz o&nbsp;tym w&nbsp;zapytaniu.</p>
+          </div>
+          <div>
+            <h3>Wywóz trawy</h3>
+            <p>Kosztuje od 0,06 do 0,12&nbsp;zł za m². Przy 500&nbsp;m² to od 30 do 60&nbsp;zł.</p>
+          </div>
+          <div>
+            <h3>Podkaszanie brzegów</h3>
+            <p>Przy płocie, drzewach i&nbsp;rabatach potrzebna jest podkaszarka. Kosztuje to od 1,20 do 1,80&nbsp;zł za metr bieżący, czyli za 50&nbsp;metrów brzegu zapłacisz od 60 do 90&nbsp;zł.</p>
+          </div>
+          <div>
+            <h3>Dojazd poza Przemyśl</h3>
+            <p>Doliczam od 1,50 do 2&nbsp;zł za kilometr, tam i&nbsp;z&nbsp;powrotem. Jeśli mieszkasz 10&nbsp;km od miasta, dojazd kosztuje od 30 do 40&nbsp;zł.</p>
+          </div>
+        </div>
+      </div>
+      <img src="../zdjecia/aleja-800.webp" srcset="../zdjecia/aleja-480.webp 480w, ../zdjecia/aleja-800.webp 800w, ../zdjecia/aleja-1200.webp 1200w" sizes="(min-width: 860px) 700px, 100vw" loading="lazy" width="1900" height="1267" alt="Długi, równo skoszony trawnik między żywopłotami">
+    </div>
+  </section>
+
+  <section aria-labelledby="porownanie">
+    <h2 id="porownanie">Porównanie z&nbsp;innymi cennikami</h2>
+    <p>Sprawdziłem te strony 24 grudnia 2026. Podają ceny szacunkowe, a&nbsp;nie oferty konkretnych firm.</p>
+    <div class="ramka">
+      <table class="cenniki">
+        <thead><tr><th scope="col">Cennik</th><th scope="col">Cena za m²</th><th scope="col">Czego dotyczy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://kb.pl/cenniki/miejskie/koszenie-trawy/przemysl/">kb.pl, Przemyśl</a></th><td>0,66 zł brutto</td><td>Kosiarka spalinowa, trawa powyżej 30&nbsp;cm, z&nbsp;wywozem i&nbsp;utylizacją</td></tr>
+          <tr><th scope="row"><a href="https://kb.pl/cenniki/miejskie/koszenie-trawy/przemysl/">kb.pl, Przemyśl</a></th><td>1,42 zł brutto</td><td>Kosa spalinowa, wysoka trawa, z&nbsp;wywozem i&nbsp;utylizacją</td></tr>
+          <tr><th scope="row"><a href="https://muratordom.pl/cenniki-budowlane/cennik-uslug-ogrodniczych-2026-zobacz-aktualne-ceny-w-calej-polsce-aa-rUuA-ZoWK-8tVG.html">muratordom.pl, Podkarpackie</a></th><td>0,62-0,74 zł</td><td>Koszenie trawnika, bez informacji o&nbsp;wywozie</td></tr>
+          <tr><th scope="row"><a href="https://kb.pl/aktualnosci/ogrod/ceny-uslug-ogrodniczych-2026/">kb.pl, cała Polska</a></th><td>0,70-1,20 zł</td><td>Koszenie kosiarką, bez informacji o&nbsp;wywozie</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Najbliżej mojego wariantu z&nbsp;wywozem jest stawka 0,66&nbsp;zł dla Przemyśla, bo mieści się między 0,56 a&nbsp;0,92&nbsp;zł. Ceny w&nbsp;kalkulatorze ustaliłem między innymi na podstawie tych cenników, dlatego są podobne. Stawki kosy spalinowej nie porównuj wprost z&nbsp;moją ceną podkaszania: tam płaci się za m², a&nbsp;u&nbsp;mnie za metr brzegu.</p>
+  </section>
+
+  <section class="policz" aria-labelledby="policz">
+    <h2 id="policz">Policz swoją cenę</h2>
+    <p>W&nbsp;kalkulatorze ustawisz powierzchnię, wywóz, podkaszanie i&nbsp;dojazd, a&nbsp;cena od razu się zmieni.</p>
+    <a class="przycisk" href="https://pipslab.pl/ogrod/?tryb=ogrod#wycena">Policz swoją cenę</a>
+  </section>
+
+  <section aria-labelledby="pytania">
+    <h2 id="pytania">Pytania o&nbsp;koszenie</h2>
+    <div class="pytania">
+      <div>
+        <h3>Jak często kosić trawnik?</h3>
+        <p>W&nbsp;sezonie zwykle co tydzień albo co dwa tygodnie, zależnie od tego, jak szybko trawa rośnie. Jednym koszeniem lepiej nie skracać jej o&nbsp;więcej niż jedną trzecią wysokości. W&nbsp;kalkulatorze stała opieka przez cały sezon jest o&nbsp;10% tańsza niż pojedyncze wizyty.</p>
+      </div>
+      <div>
+        <h3>Co zrobić z&nbsp;trawą po koszeniu?</h3>
+        <p>Możesz zamówić wywóz albo wrzucić ją do kompostownika, najlepiej podsuszoną i&nbsp;wymieszaną z&nbsp;innymi odpadami z&nbsp;ogrodu. Drobne, krótkie ścinki mogą też zostać na trawniku, o&nbsp;ile leżą cienką warstwą. Długą trawę lepiej zebrać.</p>
+      </div>
+      <div>
+        <h3>Kiedy zacząć sezon koszenia?</h3>
+        <p>Zwykle na przełomie marca i&nbsp;kwietnia, zależnie od pogody. Poczekaj, aż trawa urośnie do około 8-10&nbsp;cm i&nbsp;będzie sucha. Kalkulator liczy sezon od kwietnia do października, czyli około 30 tygodni.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nauka">
+    <p>To projekt do nauki, firma i&nbsp;dane kontaktowe są przykładowe. Zdjęcia są poglądowe.</p>
+  </div>
+</main>
+
+<footer class="stopka">
+  <a class="logo" href="https://pipslab.pl/ogrod/">Ogród na Równo</a>
+  <p><a href="https://pipslab.pl/wizytowka/" rel="nofollow">Wykonanie strony: Arkadiusz Mielnik</a></p>
+</footer>
+
+</body>
+</html>
