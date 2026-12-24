@@ -113,7 +113,7 @@ function uruchomKalkulator(k) {
   const karta = (nazwa, tytul, zdjecie, zazn) => `
     <label class="k-karta">
       <input type="checkbox" name="${nazwa}"${zazn ? ' checked' : ''}>
-      ${/\.jpg$/.test(zdjecie) ? `<img src="${z}${zdjecie}" alt="" loading="lazy">` : `<span class="k-ikona" aria-hidden="true">${zdjecie}</span>`}
+      ${/\.webp$/.test(zdjecie) ? `<img src="${z}${zdjecie}" width="480" height="320" alt="" loading="lazy">` : `<span class="k-ikona" aria-hidden="true">${zdjecie}</span>`}
       <span class="k-karta-nazwa">${tytul}</span>
       <span class="k-znacznik" aria-hidden="true"></span>
     </label>`;
@@ -131,11 +131,11 @@ function uruchomKalkulator(k) {
         <legend><span class="k-nr" aria-hidden="true">1</span> Co robimy?</legend>
         <p class="k-podp">Możesz zaznaczyć kilka.</p>
         <div class="k-karty">
-          ${karta('kosiarka', 'Trawnik kosiarką', 'trawnik.jpg', true)}
-          ${karta('ranty', 'Ranty podkaszarką', 'ogrod.jpg')}
-          ${karta('traktorek', 'Duży teren traktorkiem', 'aleja.jpg')}
-          ${karta('zywoplot', 'Żywopłot', 'zywoplot.jpg')}
-          ${karta('drzewa', 'Drzewa', 'korona.jpg')}
+          ${karta('kosiarka', 'Trawnik kosiarką', 'trawnik-480.webp', true)}
+          ${karta('ranty', 'Ranty podkaszarką', 'ogrod-480.webp')}
+          ${karta('traktorek', 'Duży teren traktorkiem', 'aleja-480.webp')}
+          ${karta('zywoplot', 'Żywopłot', 'zywoplot-480.webp')}
+          ${karta('drzewa', 'Drzewa', 'korona-480.webp')}
           ${karta('liscie', 'Liście (jesień)', '🍂')}
         </div>
       </fieldset>

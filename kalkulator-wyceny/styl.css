@@ -33,6 +33,7 @@ h1 { font-size: clamp(40px, 11.5vw, 104px); }
 .dane a:hover { text-decoration: underline; }
 .kontakt :focus-visible { outline-color: var(--grafit); }
 .dopisek { margin-top: 36px; font-size: 14px; }
+.k-nauka { font-size: 15px; line-height: 1.4; }
 
 @media (max-width: 370px) {
   .plakietka { font-size: 12px; }

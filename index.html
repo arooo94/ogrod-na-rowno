@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ogród na Równo – koszenie, żywopłoty, drzewa, odśnieżanie, Przemyśl</title>
-<meta name="description" content="Koszenie trawy, przycinanie żywopłotów, cięcie drzew i odśnieżanie. Kalkulator wyceny online. Arkadiusz Mielnik, Przemyśl i okolice.">
+<title>Koszenie, żywopłoty, odśnieżanie Przemyśl – Ogród na Równo</title>
+<meta name="description" content="Koszę trawę, przycinam żywopłoty, tnę drzewa i odśnieżam w Przemyślu i okolicach. Orientacyjną cenę od razu policzysz w kalkulatorze na stronie.">
+<link rel="canonical" href="https://pipslab.pl/ogrod/">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#15181c">
 <!--
@@ -16,7 +17,7 @@
      Są zmyślone. Wyszukaj: DANE PRZYKŁADOWE, PODMIENIĆ PRZED PUBLIKACJĄ
      i wpisz prawdziwe dane w linii pod spodem (telefon jest też w linkach tel:+48...).
      E-mail do kalkulatora zmieniasz w pliku ceny.js.
-     Potem usuń zdanie: Telefon, e-mail i adres są przykładowe.
+     Potem usuń dopiski o projekcie do nauki. Wyszukaj: PROJEKT DO NAUKI (kontakt, stopka, kalkulator).
 
   2. CENY W KALKULATORZE
      Wszystkie są w pliku ceny.js. Skąd się wzięły: CENY-ZRODLA.md
@@ -26,8 +27,9 @@
      Imię i nazwisko jest w linii "description" i pod napisami: O MNIE, KONTAKT
 
   4. ZDJĘCIA
-     Leżą w folderze "zdjecia". Zapisz swoje zdjęcie JPG pod tą samą nazwą,
-     a zmieni się wszędzie, gdzie jest użyte.
+     Leżą w folderze "zdjecia". Strona pokazuje lekkie wersje WebP w kilku szerokościach
+     (np. trawnik-480.webp, trawnik-800.webp, trawnik-1200.webp), a pliki JPG to oryginały.
+     Po zmianie JPG trzeba zrobić z niego nowe pliki WebP o tych samych nazwach.
      Popraw też opis w alt="...", żeby zgadzał się ze zdjęciem.
      Gdy wszystkie zdjęcia będą Twoje, usuń zdanie: Zdjęcia poglądowe.
 
@@ -172,6 +174,9 @@
   .info dd { margin: 0; font-size: 17px; line-height: 1.5; }
   .info dd small { color: var(--szary); font-size: 14px; }
   .dopisek { font-size: 14px; color: #c9cdd0; }
+  .nauka { max-width: 62ch; margin-top: 22px; padding: 14px 18px; border-left: 4px solid var(--pomarancz); border-radius: 0 14px 14px 0; background: rgba(30,34,39,.88); font-size: 16px; line-height: 1.45; color: #e3e6e8; }
+  .nauka b { display: block; margin-bottom: 2px; color: #fff; font-size: 18px; }
+  .k-nauka { font-size: 15px; line-height: 1.4; }
   .info .adres { box-shadow: inset 0 0 0 2px var(--pomarancz); }
   .info .adres dd { font-size: 20px; font-weight: 800; line-height: 1.35; }
 
@@ -193,6 +198,7 @@
   .stopka a { color: var(--jasny); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
   .stopka a:hover { color: var(--pomarancz); }
   .stopka-godziny { font-size: 14px; color: var(--szary); }
+  .stopka-nauka { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid var(--linia); font-size: 14px; color: #c9cdd0; }
 
   @media (min-width: 640px) {
     .akcje { grid-template-columns: 1fr 1fr; }
@@ -281,20 +287,20 @@
       </div>
     </div>
     <div class="pasy" role="img" aria-label="Pasy zdjęć wyrównane pomarańczową linią: trawnik, żywopłot, kosiarka, korona drzewa i aleja z żywopłotami">
-      <img src="zdjecia/ogrod.jpg" alt="" style="--n:0;--start:12%">
-      <img src="zdjecia/zywoplot.jpg" alt="" style="--n:1;--start:0%">
-      <img src="zdjecia/trawnik.jpg" alt="" style="--n:2;--start:36%;object-position:68% 50%">
-      <img src="zdjecia/korona.jpg" alt="" style="--n:3;--start:5%;object-position:72% 50%">
-      <img src="zdjecia/aleja.jpg" alt="" style="--n:4;--start:30%;object-position:90% 50%">
+      <img src="zdjecia/ogrod-800.webp" srcset="zdjecia/ogrod-480.webp 480w, zdjecia/ogrod-800.webp 800w, zdjecia/ogrod-1100.webp 1100w" sizes="(max-width: 640px) 400px, clamp(380px, 67vh, 700px)" width="1100" height="825" alt="Skoszony trawnik w cieniu drzew" style="--n:0;--start:12%">
+      <img src="zdjecia/zywoplot-800.webp" srcset="zdjecia/zywoplot-480.webp 480w, zdjecia/zywoplot-800.webp 800w, zdjecia/zywoplot-1200.webp 1200w" sizes="(max-width: 640px) 400px, clamp(420px, 75vh, 780px)" width="1300" height="867" alt="Nożyce tnące żywopłot" style="--n:1;--start:0%">
+      <img src="zdjecia/trawnik-800.webp" srcset="zdjecia/trawnik-480.webp 480w, zdjecia/trawnik-800.webp 800w, zdjecia/trawnik-1200.webp 1200w" sizes="(max-width: 640px) 400px, clamp(500px, 89vh, 925px)" width="1200" height="675" alt="Kosiarka na trawniku" style="--n:2;--start:36%;object-position:68% 50%">
+      <img src="zdjecia/korona-800.webp" srcset="zdjecia/korona-480.webp 480w, zdjecia/korona-800.webp 800w, zdjecia/korona-1200.webp 1200w" sizes="(max-width: 640px) 400px, clamp(420px, 75vh, 780px)" width="1200" height="800" alt="Korona drzewa widziana z dołu" style="--n:3;--start:5%;object-position:72% 50%">
+      <img src="zdjecia/aleja-800.webp" srcset="zdjecia/aleja-480.webp 480w, zdjecia/aleja-800.webp 800w, zdjecia/aleja-1200.webp 1200w" sizes="(max-width: 640px) 400px, clamp(420px, 75vh, 780px)" width="1900" height="1267" alt="Trawnik między równymi żywopłotami" style="--n:4;--start:30%;object-position:90% 50%">
     </div>
   </section>
 
   <section class="uslugi" id="uslugi" aria-labelledby="co-robie">
     <h2 id="co-robie">Co robię</h2>
-    <p class="wstep">Od wiosny do jesieni ogród, zimą śnieg. Przyjeżdżam z własnym sprzętem.</p>
+    <p class="wstep">Od wiosny do jesieni ogród, zimą śnieg. Pracuję w&nbsp;Przemyślu i&nbsp;okolicach, przyjeżdżam z&nbsp;własnym sprzętem.</p>
 
     <article class="koszenie">
-      <img src="zdjecia/trawnik.jpg" width="1200" height="675" style="object-position:62% 50%" alt="Kosiarka na trawniku w ogrodzie z kwiatami i drzewami">
+      <img src="zdjecia/trawnik-800.webp" srcset="zdjecia/trawnik-480.webp 480w, zdjecia/trawnik-800.webp 800w, zdjecia/trawnik-1200.webp 1200w" sizes="(min-width: 900px) 48vw, 100vw" loading="lazy" width="1200" height="675" style="object-position:62% 50%" alt="Kosiarka na trawniku w ogrodzie z kwiatami i drzewami">
       <div>
         <h3>Koszenie trawy</h3>
         <ul class="warianty">
@@ -320,12 +326,12 @@
 
     <ul class="lista">
       <li>
-        <img src="zdjecia/zywoplot.jpg" width="1300" height="867" style="object-position:40% 50%" alt="Nożyce do żywopłotu przycinają gęsty zielony krzew">
+        <img src="zdjecia/zywoplot-800.webp" srcset="zdjecia/zywoplot-480.webp 480w, zdjecia/zywoplot-800.webp 800w, zdjecia/zywoplot-1200.webp 1200w" sizes="(min-width: 1100px) 26vw, (min-width: 640px) 54vw, 100vw" loading="lazy" width="1300" height="867" style="object-position:40% 50%" alt="Nożyce do żywopłotu przycinają gęsty zielony krzew">
         <h3>Przycinanie żywopłotów</h3>
         <p>Miał zasłaniać od sąsiada, a&nbsp;zasłania już pół ogrodu? Przytnę go z&nbsp;boków i&nbsp;z&nbsp;góry, także wysoki. Ścinki sprzątam.</p>
       </li>
       <li>
-        <img src="zdjecia/drzewo.jpg" width="1200" height="800" style="object-position:48% 50%" alt="Osoba w kasku i uprzęży tnie piłą gałąź drzewa nad dachem">
+        <img src="zdjecia/drzewo-800.webp" srcset="zdjecia/drzewo-480.webp 480w, zdjecia/drzewo-800.webp 800w, zdjecia/drzewo-1200.webp 1200w" sizes="(min-width: 1100px) 26vw, (min-width: 640px) 54vw, 100vw" loading="lazy" width="1200" height="800" style="object-position:48% 50%" alt="Osoba w kasku i uprzęży tnie piłą gałąź drzewa nad dachem">
         <h3>Cięcie drzew</h3>
         <p>Gałęzie wiszą nad dachem albo zabierają światło? Tnę drzewa owocowe i&nbsp;ozdobne, usuwam suche konary. Na życzenie tnę piłą spalinową, także większe drzewa, i&nbsp;robię wycinkę.</p>
       </li>
@@ -357,7 +363,7 @@
 
   <section class="wycena" id="wycena" aria-labelledby="ile">
     <h2 id="ile">Ile to kosztuje?</h2>
-    <p class="wstep">Zaznacz, co mam zrobić. Cena przelicza się od razu, a&nbsp;zapytanie wyślesz jednym przyciskiem.</p>
+    <p class="wstep">Zaznacz, co mam zrobić. Kalkulator od razu pokaże cenę, a&nbsp;zapytanie wyślesz jednym przyciskiem.</p>
     <div class="kalk" id="kalkulator" data-zdjecia="zdjecia/"></div>
   </section>
 
@@ -406,6 +412,10 @@
     <h2 id="faq-tytul">Pytania</h2>
     <div class="pytania">
       <details>
+        <summary>Gdzie kosisz trawę, przycinasz żywopłoty i&nbsp;odśnieżasz?</summary>
+        <p>W&nbsp;Przemyślu i&nbsp;okolicach, na przykład w&nbsp;Żurawicy, Medyce, Krasiczynie i&nbsp;Orłach. Dalej też dojadę. Koszt dojazdu policzy kalkulator.</p>
+      </details>
+      <details>
         <summary>Czy cena z&nbsp;kalkulatora jest ostateczna?</summary>
         <p>Nie, to widełki. Dokładną kwotę podam po obejrzeniu miejsca, zanim zacznę.</p>
       </details>
@@ -425,11 +435,13 @@
   </section>
 
   <section class="kontakt" id="kontakt" aria-labelledby="kiedy">
-    <img src="zdjecia/ogrod.jpg" alt="">
+    <img src="zdjecia/ogrod-800.webp" srcset="zdjecia/ogrod-480.webp 480w, zdjecia/ogrod-800.webp 800w, zdjecia/ogrod-1100.webp 1100w" sizes="100vw" loading="lazy" width="1100" height="825" alt="">
     <div class="naglowek">
       <h2 id="kiedy">To co, kiedy wpadam?</h2>
       <!-- KONTAKT -->
       <p class="kto">Arkadiusz Mielnik. Zadzwoń albo napisz. Jeśli nie odbiorę, oddzwonię.</p>
+      <!-- PROJEKT DO NAUKI: dopisek przy kontakcie -->
+      <p class="nauka"><b>To projekt do nauki</b>Firma, telefon, e-mail i&nbsp;adres są przykładowe. Nie da się tu złożyć prawdziwego zamówienia.</p>
     </div>
 
     <div class="akcje">
@@ -493,7 +505,7 @@
       </div>
     </dl>
 
-    <p class="dopisek">Telefon, e-mail i&nbsp;adres są przykładowe. Zdjęcia poglądowe.</p>
+    <p class="dopisek">Zdjęcia poglądowe. Inne moje strony: <a href="https://pipslab.pl/">pipslab.pl</a></p>
   </section>
 </main>
 
@@ -506,6 +518,8 @@
     <a href="tel:+48000000000">000 000 000</a> · <a href="mailto:arkadiusz.mielnik@example.com">arkadiusz.mielnik@example.com</a>
   </address>
   <p class="stopka-godziny">Pon.–pt. 8:00–16:00</p>
+  <!-- PROJEKT DO NAUKI: dopisek w stopce -->
+  <p class="stopka-nauka">Projekt do nauki. Firma i&nbsp;dane kontaktowe są przykładowe.</p>
 </footer>
 
 <!-- Przyklejony przycisk na telefonie -->
@@ -533,6 +547,12 @@
   })();
 </script>
 <script src="kalkulator-wyceny/kalkulator.js"></script>
+<!-- PROJEKT DO NAUKI: dopisek w kalkulatorze -->
+<script>
+  // Dopisek pod przyciskiem „Wyślij zapytanie”: strona do nauki, zapytanie nigdzie nie trafi
+  document.getElementById('k-wyslij').insertAdjacentHTML('afterend',
+    '<p class="k-nauka"><b>To projekt do nauki.</b> E-mail jest przykładowy, więc zapytanie do nikogo nie dotrze.</p>');
+</script>
 <script>
   // Przycisk „Zadzwoń” na telefonie: pokazuje się po przewinięciu, chowa przy kalkulatorze i kontakcie
   (function () {
