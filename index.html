@@ -6,6 +6,16 @@
 <title>Koszenie, żywopłoty, odśnieżanie Przemyśl – Ogród na Równo</title>
 <meta name="description" content="Koszę trawę, przycinam żywopłoty, tnę drzewa i odśnieżam w Przemyślu i okolicach. Orientacyjną cenę od razu policzysz w kalkulatorze na stronie.">
 <link rel="canonical" href="https://pipslab.pl/ogrod/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Koszenie, żywopłoty, odśnieżanie Przemyśl – Ogród na Równo">
+<meta property="og:description" content="Koszę trawę, przycinam żywopłoty, tnę drzewa i odśnieżam w Przemyślu i okolicach. Orientacyjną cenę od razu policzysz w kalkulatorze na stronie.">
+<meta property="og:url" content="https://pipslab.pl/ogrod/">
+<meta property="og:image" content="https://pipslab.pl/udostepnianie/ogrod.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ogród na Równo: równo skoszony trawnik">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#15181c">
 <!--
@@ -258,12 +268,27 @@
 </head>
 <body>
 
-<!-- Pasek sezonowy: treść zmienia się sama według miesiąca (skrypt na dole pliku) -->
+<!-- Pasek sezonowy: treść zmienia się sama według miesiąca (skrypt zaraz pod paskiem, żeby strona nie skakała) -->
 <p class="sezon" id="sezon" hidden>
   <span class="sezon-et" id="sezon-et">Teraz</span>
   <span id="sezon-tekst"></span>
   <a href="#wycena" id="sezon-link">Policz</a>
 </p>
+<script>
+  (function () {
+    var m = new Date().getMonth() + 1;
+    var zima = m === 12 || m <= 3;
+    var teksty = zima
+      ? ['Zima', 'Odśnieżanie podjazdów, chodników i parkingów. Jednorazowo albo abonament na sezon.', 'Policz odśnieżanie']
+      : m >= 9
+        ? ['Jesień', 'Grabienie i wywóz liści, ostatnie koszenie i cięcie drzew przed zimą.', 'Policz cenę']
+        : ['Sezon', 'Koszenie i żywopłoty. Stała opieka na cały sezon 10% taniej.', 'Policz cenę'];
+    document.getElementById('sezon-et').textContent = teksty[0];
+    document.getElementById('sezon-tekst').textContent = teksty[1];
+    document.getElementById('sezon-link').textContent = teksty[2];
+    document.getElementById('sezon').hidden = false;
+  })();
+</script>
 
 <header class="gora">
   <!-- LOGO -->
@@ -534,19 +559,10 @@
 
 <script src="ceny.js"></script>
 <script>
-  // Pasek sezonowy i domyślna zakładka kalkulatora według miesiąca
+  // Domyślna zakładka kalkulatora według miesiąca
   (function () {
     var m = new Date().getMonth() + 1;
     var zima = m === 12 || m <= 3;
-    var teksty = zima
-      ? ['Zima', 'Odśnieżanie podjazdów, chodników i parkingów. Jednorazowo albo abonament na sezon.', 'Policz odśnieżanie']
-      : m >= 9
-        ? ['Jesień', 'Grabienie i wywóz liści, ostatnie koszenie i cięcie drzew przed zimą.', 'Policz cenę']
-        : ['Sezon', 'Koszenie i żywopłoty. Stała opieka na cały sezon 10% taniej.', 'Policz cenę'];
-    document.getElementById('sezon-et').textContent = teksty[0];
-    document.getElementById('sezon-tekst').textContent = teksty[1];
-    document.getElementById('sezon-link').textContent = teksty[2];
-    document.getElementById('sezon').hidden = false;
     document.getElementById('kalkulator').dataset.tryb = zima ? 'zima' : 'ogrod';
   })();
 </script>
